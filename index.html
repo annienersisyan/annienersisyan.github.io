@@ -1384,21 +1384,15 @@ function renderContact() {
   el.querySelector('.ip-close').addEventListener('click', () => { location.hash = ''; });
   for (const a of el.querySelectorAll('a,button')) { a.addEventListener('pointerenter', () => cur.classList.add('big')); a.addEventListener('pointerleave', () => cur.classList.remove('big')); }
 }
-/* where chat messages go. Set ONE of these when the site goes live:
-   telegram: { bot: '<token from @BotFather>', chat: '<your chat id>' }  → instant Telegram notification on the phone
-   formspree: '<form id>'                                                → arrives as an email                       */
-const CHAT = { telegram: null, formspree: null };
-async function deliver(from, msg) {
-  const text = `✦ New message from the portfolio\n\nFrom: ${from}\n\n${msg}`;
-  if (CHAT.telegram) {
-    const r = await fetch(`https://api.telegram.org/bot${CHAT.telegram.bot}/sendMessage`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ chat_id: CHAT.telegram.chat, text }) });
-    if (!r.ok) throw new Error('telegram'); return 'sent';
-  }
-  if (CHAT.formspree) {
-    const r = await fetch(`https://formspree.io/f/${CHAT.formspree}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ from, message: msg }) });
-    if (!r.ok) throw new Error('formspree'); return 'sent';
-  }
-  return 'preview';
+/* where chat messages go: the site's own /api/contact function (on Vercel) passes them on to Annie's Telegram.
+   The bot token and chat id are kept in Vercel's Environment Variables, never in this page. */
+const CHAT_API = /(^|\.)anynersisyan\.com$|\.vercel\.app$/.test(location.hostname) ? '/api/contact'
+  : /\.github\.io$/.test(location.hostname) ? 'https://any-portfolio-five.vercel.app/api/contact' : null;
+async function deliver(from, msg, company = '') {
+  if (!CHAT_API) return 'preview';
+  const r = await fetch(CHAT_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ from, message: msg, company, page: location.href }) });
+  if (r.status === 503) return 'preview';
+  if (!r.ok) throw new Error('chat'); return 'sent';
 }
 function wireChat(root = $('#pwrap')) {
   const box = root.querySelector('.chat'); if (!box) return;

@@ -200,6 +200,7 @@ body.contact-open #stage{transform:translateY(24vh) scale(.78)}body.contact-open
 body.in-project header,body.info-open header{background:linear-gradient(#000 72%,rgba(0,0,0,.75) 90%,transparent)}
 #project{position:fixed;inset:0;z-index:4;overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(40px);transition:opacity .5s .1s,transform .7s .1s cubic-bezier(.2,.8,.2,1)}
 body.in-project #project{opacity:1;pointer-events:auto;transform:none}
+#project{background:linear-gradient(transparent calc(var(--ht,100vh) - 90px),#000 var(--ht,100vh)) local}   /* the work behind shows only above the title; from the title down the page is solid black (--ht set from the title's place) */
 .pwrap{max-width:1360px;margin:0 auto;padding:96px 40px 64px;display:grid;gap:40px}
 .back{justify-self:start;padding:10px 0}
 .phead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
@@ -1252,6 +1253,13 @@ function wireEmbeds(root) {
     a.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') go(ev); });
   }
 }
+/* black from the title down: measure where the title block starts inside the scrolling page */
+function projBg() {
+  const pr = $('#project'), h = pr && pr.querySelector('.phead'); if (!h) { pr && pr.style.removeProperty('--ht'); return; }
+  const top = h.getBoundingClientRect().top - pr.getBoundingClientRect().top + pr.scrollTop;
+  pr.style.setProperty('--ht', Math.max(0, Math.round(top - 28)) + 'px');
+}
+new ResizeObserver(() => projBg()).observe($('#pwrap'));   // pictures above the title load and push it down: follow it
 function renderProject(P) {
   const yearOf = o => ((o.specs || []).find(([k]) => k === 'Year' || k === 'Years') || [0, o.year])[1];   // only the year stays; the other details are gone
   const desc = (L === 'hy' && HY_P[P.id] && HY_P[P.id].desc) || P.desc || '';             // short description, text to be added later
@@ -1290,7 +1298,7 @@ function renderProject(P) {
     v.addEventListener('play', () => box.classList.add('playing')); v.addEventListener('pause', () => box.classList.remove('playing'));
     v.addEventListener('ended', () => { box.classList.remove('playing'); v.currentTime = 0; });
   }
-  wireEmbeds($('#pwrap')); fitMerge();
+  wireEmbeds($('#pwrap')); fitMerge(); projBg();
   for (const b of $('#pwrap').querySelectorAll('.gallery button')) b.addEventListener('click', () => { if (!b.querySelector('video')) openLB(P, +b.dataset.k); });
   $('#pwrap').querySelector('[data-back]').addEventListener('click', () => { location.hash = ''; });
   for (const el of $('#pwrap').querySelectorAll('a,button')) { el.addEventListener('pointerenter', () => cur.classList.add('big')); el.addEventListener('pointerleave', () => cur.classList.remove('big')); }

@@ -1117,19 +1117,19 @@ document.querySelectorAll('.sort button[data-k]').forEach(b => b.addEventListene
 }));
 
 /* ---------- spin: auto, drag with inertia, wheel ---------- */
-let spin = 0, vel = 0, spinTarget = null, dragging = false, moved = false, lastX = 0, lastT = 0;
+let spin = 0, vel = 0, spinTarget = null, dragging = false, moved = false, lastX = 0, lastT = 0, downX = 0;   // a press only turns into a drag after 7px: a hand that shakes a little while clicking still clicks
 const AUTO = reduce ? 0 : 0.05;
 let pid = null;
-stage.addEventListener('pointerdown', e => { if (e.button > 0) return; lastTouch = performance.now(); dragging = true; moved = false; pid = e.pointerId; lastX = e.clientX; lastT = performance.now(); spinTarget = null; vel = 0; });
+stage.addEventListener('pointerdown', e => { if (e.button > 0) return; lastTouch = performance.now(); dragging = true; moved = false; pid = e.pointerId; lastX = downX = e.clientX; lastT = performance.now(); spinTarget = null; vel = 0; });
 stage.addEventListener('dragstart', e => e.preventDefault());
-stage.addEventListener('click', e => { if (!moved && location.hash === '#contact' && !e.target.closest('.card,#face')) location.hash = ''; });   // click outside closes the chat              // no ghost-image dragging of links or pictures: the ring turns instead
+stage.addEventListener('click', e => { if (!moved && location.hash === '#contact' && !e.target.closest('.card,.cc,#cres,#face')) location.hash = ''; });   // click outside closes the chat              // no ghost-image dragging of links or pictures: the ring turns instead
 let pointerSeen = false;
 addEventListener('pointermove', e => { pointerSeen = true;
   mx = e.clientX; my = e.clientY;
   if (tip.style.opacity === '1') placeTip(e);
   if (!dragging) return;
   const dx = e.clientX - lastX, now = performance.now();
-  if (!moved && Math.abs(dx) > 3) { moved = true; try { stage.setPointerCapture(pid); } catch (_) {} cur.classList.add('grabbing'); tip.style.opacity = 0; }
+  if (!moved && Math.abs(e.clientX - downX) > 7) { moved = true; try { stage.setPointerCapture(pid); } catch (_) {} cur.classList.add('grabbing'); tip.style.opacity = 0; }
   if (!moved) return;
   spin += dx * 0.0042; vel = dx * 0.0042 / Math.max(16, now - lastT) * 1000; lastX = e.clientX; lastT = now;
   
@@ -1812,7 +1812,7 @@ function frame(now) {
     if (key !== bgKey) { bgKey = key;
       pfProj = hw ? hw.project : null;
       if (hw) showBg(hw.big || (hw.bg.match(/url\(([^)]+)\)/) || [])[1], hw.title, [tr(hw.cat || hw.medium), hw.year || hw.yr, coarse && tr('Tap to open')].filter(Boolean).join(' · '));
-      else if (h2) { showBg(h2.img, h2.title, [tr('For Sale'), coarse && tr('Tap to ask')].filter(Boolean).join(' · ')); saleSlide = 0; saleSlideT = T; }
+      else if (h2) { showBg(h2.img, h2.title, [tr('For Sale'), tr(coarse ? 'Tap to ask' : 'Click to ask')].join(' · ')); saleSlide = 0; saleSlideT = T; }
       else if (hs) { const hh = HIGHLIGHTS[sculpts.indexOf(hs)]; showBg(hh.bg || hh.cover, tr(hh.name), tr('Highlights') + ' · ' + hh.items.length); }
       else hideBg(); } }
   { const h2 = SALE.find(w => w.hot); if (h2 && h2.imgs.length > 1 && T - saleSlideT > 2.6) { saleSlideT = T; saleSlide = (saleSlide + 1) % h2.imgs.length; showBg(h2.imgs[saleSlide], '', '', true); } }

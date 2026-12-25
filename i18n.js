@@ -43,7 +43,7 @@ window.HY = {
   'Photography': 'Լուսանկարչություն', 'References': 'Հղումներ', 'With': 'Մասնակիցներ', 'Directed / live set': 'Ռեժիսոր / լայվ սեթ',
   'VJ / Visuals': 'VJ / Վիզուալներ', 'Venue': 'Վայր', 'Organised by': 'Կազմակերպիչ', 'Assembled by': 'Համադրող', 'Sound performance': 'Ձայնային պերֆորմանս',
   'Series': 'Շարք', 'Language': 'Լեզու', 'Client': 'Պատվիրատու', 'Technique': 'Տեխնիկա', 'More': 'Ավելին', 'Based on': 'Հիմքում',
-  'Style': 'Ոճ', 'Subject': 'Թեմա', 'Artist': 'Արվեստագետ', 'Years': 'Տարիներ', 'For Sale': 'Վաճառքի', 'Tap to open': 'հպիր՝ բացելու', 'Tap to ask': 'հպիր՝ հարցնելու', 'Hi! I’m interested in': 'Բարև, ինձ հետաքրքրում է', 'Showreel · HOW, Yerevan 2026': 'Շոուրիլ · HOW, Երևան 2026', 'Move to scrub · tap to cut': 'Շարժիր՝ թերթելու համար · սեղմիր՝ կտրելու համար', 'The game': 'Խաղը', 'Characters': 'Կերպարներ'
+  'Style': 'Ոճ', 'Subject': 'Թեմա', 'Artist': 'Արվեստագետ', 'Years': 'Տարիներ', 'For Sale': 'Վաճառքի', 'Tap to open': 'հպիր՝ բացելու', 'Tap to ask': 'հպիր՝ հարցնելու', 'Click to ask': 'սեղմիր՝ հարցնելու', 'Hi! I’m interested in': 'Բարև, ինձ հետաքրքրում է', 'Showreel · HOW, Yerevan 2026': 'Շոուրիլ · HOW, Երևան 2026', 'Move to scrub · tap to cut': 'Շարժիր՝ թերթելու համար · սեղմիր՝ կտրելու համար', 'The game': 'Խաղը', 'Characters': 'Կերպարներ'
 };
 /* project texts in Armenian (titles that are names stay as they are) */
 window.HY_P = {

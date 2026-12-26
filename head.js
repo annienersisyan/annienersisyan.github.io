@@ -53,11 +53,16 @@ void main(){
   img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); tw = img.naturalWidth; th = img.naturalHeight; ready = true; tStart = performance.now(); requestAnimationFrame(frame); };
   const still = opts.still;
   // a live video can feed the dots instead of a still (her own face, with its little reactions)
-  let vid = null;
+  let vid = null, vidLive = false;
   if (opts.video && !still) {
     vid = document.createElement('video'); vid.muted = true; vid.playsInline = true; vid.preload = 'auto';
     const arm = () => { if (!opts.load || opts.load()) vid.src = opts.video; else setTimeout(arm, 600); }; arm();   // phones never show the face, so they never download its video
-    vid.addEventListener('loadeddata', () => { tw = vid.videoWidth; th = vid.videoHeight; if (!ready) { ready = true; tStart = performance.now(); requestAnimationFrame(frame); } });
+    // the still poster is shown first; the video replaces it only once it has really decoded a picture.
+    // (A video that has not played yet can hand the graphics card an empty — white — frame on some Windows PCs.)
+    if (opts.poster && (!opts.load || opts.load())) img.src = opts.poster;
+    const live = () => { if (vidLive) return; vidLive = true; tw = vid.videoWidth; th = vid.videoHeight; if (!ready) { ready = true; tStart = performance.now(); requestAnimationFrame(frame); } };
+    vid.addEventListener('playing', () => { if (vid.requestVideoFrameCallback) vid.requestVideoFrameCallback(live); else setTimeout(live, 120); });
+    if (!opts.poster) vid.addEventListener('loadeddata', live);
   } else img.src = opts.still && opts.poster ? opts.poster : (opts.src || 'media/face.webp');
   let cw = canvas.clientWidth, ch = canvas.clientHeight;   // size kept by an observer: no layout read inside the frame
   new ResizeObserver(() => { cw = canvas.clientWidth; ch = canvas.clientHeight; }).observe(canvas);
@@ -66,13 +71,14 @@ void main(){
     if (opts.active && !opts.active()) { requestAnimationFrame(frame); return; }   // hidden: skip the drawing, keep the loop
     const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(cw * dpr), H = Math.round(ch * dpr);
     if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H); }
-    if (vid && vid.readyState >= 2) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid); }
+    if (vid && vidLive && vid.readyState >= 2) { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid); }
     hov += (hovT - hov) * .08;
     const s = (now - tStart) / 1000;
     gl.uniform2f(u.R, W, H); gl.uniform2f(u.TS, tw, th); gl.uniform1f(u.T, still ? (opts.t ?? 4) : s + 3);
     gl.uniform1f(u.C, Math.max(1, Math.round((opts.cell || 2) * dpr))); gl.uniform1f(u.H, hov); gl.uniform1f(u.Z, opts.zoom || 1); gl.uniform1f(u.F, opts.flip ? 1 : 0); gl.uniform1f(u.RL, opts.relight ?? 1); gl.uniform1f(u.BW, opts.band ?? .55); gl.uniform1f(u.FL, opts.floor ?? 0);
     gl.uniform1f(u.I, still ? 1 : Math.min(1, s / 2.4) ** 1.6);       // the dots gather in when the page opens
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (!canvas.classList.contains('on')) canvas.classList.add('on');   // shown only after its first real picture: never an empty box while loading
     if (!still) requestAnimationFrame(frame);
   }
   return { video: vid };

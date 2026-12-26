@@ -2,7 +2,7 @@
    dissolves into the dark). Printed as 1-bit ordered-dither dots, white on black, with a slow light that
    travels over the features, a breath-like drift, a soft scan of light and a gentle film shimmer. */
 function makeHead(canvas, opts = {}) {
-  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: false, alpha: true });
+  const gl = canvas.getContext('webgl', { antialias: false, premultipliedAlpha: true, alpha: true });   // premultiplied (the default): Safari on iPad/iPhone draws a non-premultiplied canvas as a white box
   if (!gl) return null;
   const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
   const fs = `
@@ -37,7 +37,7 @@ void main(){
   float on = step(th, pow(lum, 1.25) * IN);
   vec2 g = fract(gl_FragCoord.xy / CELL);
   float px = CELL > 2.5 ? step(g.x, 1. - 1. / CELL) * step(g.y, 1. - 1. / CELL) : 1.;
-  gl_FragColor = vec4(vec3(1.), on * px);
+  float al = on * px; gl_FragColor = vec4(vec3(al), al);   // white dot, colour premultiplied by its alpha
 }`;
   const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
   const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);

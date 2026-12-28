@@ -225,6 +225,8 @@ body.in-project #project{opacity:1;pointer-events:auto;transform:none}
 .sess b{font-weight:500;font-size:16px}
 .pban{margin:0 0 -8px;aspect-ratio:3/1;overflow:hidden;border:1px solid var(--line);background:#000}   /* one frame from the visuals, above the title */
 .pban img{width:100%;height:100%;object-fit:cover;display:block;animation:pbanIn 1.4s cubic-bezier(.2,.7,.2,1) both,pbanDrift 24s ease-in-out 1.4s infinite alternate}
+/* a whole picture at the top (its own proportions, nothing cut), as on Behance */
+.pban.full{aspect-ratio:auto}.pban.full img{height:auto}
 @keyframes pbanIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1.02)}}
 @keyframes pbanDrift{from{transform:scale(1.02)}to{transform:scale(1.08) translateX(-1.2%)}}
 @keyframes sand{0%{transform:translate(0,0)}17%{transform:translate(-41px,23px)}33%{transform:translate(29px,-47px)}50%{transform:translate(-53px,-19px)}67%{transform:translate(51px,37px)}83%{transform:translate(-11px,53px)}}
@@ -644,20 +646,19 @@ const PROJECTS = [
     cover: 'media/schessee_board.webp', artCat: 'Live Archive',
     specs: [['Year','2026'],['Format','Live visual play to a techno track'],['Music','schèssee'],['Visuals','Annie Nersisyan'],['Tools','Resolume Arena'],['Fields','Concept art · Creative direction · Visual effects'],['Tags','vjing · vj loops · techno']],
     board: 'media/schessee_board.webp' },
-  { id: 'w-hayk-karoyi', banner: 'media/ban_hk.webp', title: 'w. Hayk Karoyi', kicker: 'AV project · 2026', year: 2026,
+  { id: 'w-hayk-karoyi', banner: 'media/hk_col1.webp', bannerFull: true, title: 'w. Hayk Karoyi', kicker: 'AV project · 2026', year: 2026,
     lead: ['#Project concept', 'This VJ project brings together several personal and cultural references.',
            'Part of the visual loops are dedicated to the cinematic language and collage aesthetics of **Sergei Parajanov**, whose symbolic compositions and handcrafted visual storytelling strongly influenced the style of the project.',
            'Another part of the visuals reflects fragments from my personal **ANY** diary and life experiences. These loops explore memory, emotion, and inner states, translating them into abstract visual moments designed for live performance.',
            'The project also includes a collaborative section created together with Armenian-Georgian photographer **Goga Dzavaryan**, where photographic material becomes part of the visual narrative.'],
     media: [
-      { pic: 'media/hk_col1.webp' },
       { t: 'N1 / ANY', sub: 'VJ content · 0:12', poster: 'media/hk_n1.webp', link: 'https://vimeo.com/1133976516/c734c60c2b', cat: 'Live Archive', wide: true },
       { pic: 'media/hk_ph1.webp' },
       { t: 'Hayk Karoyi x ANY', sub: 'AV set', poster: 'media/hd_yEVgB37XbrM.webp', link: YT('yEVgB37XbrM'), cat: 'Live Archive', wide: true },
       { pic: 'media/hk_ph2.webp' },
       { t: 'VJ loop 5', sub: 'Parajanov collage', poster: 'media/hk_loop5.webp', link: YT('GWGvXoZAlOA'), cat: 'Live Archive', wide: true },
-      { t: 'VJ loop', sub: 'Parajanov · 0:32', poster: 'media/hk_vimeo32.webp', link: 'https://vimeo.com/1161842938/ce5837da7a', cat: 'Live Archive' },
-      { t: 'VJ loop', sub: 'Script · 0:16', poster: 'media/hk_vimeo16.webp', link: 'https://vimeo.com/1161834294/401dc1fa88', cat: 'Live Archive' },
+      { t: 'VJ loop', sub: 'Parajanov · 0:32', poster: 'media/hk_vimeo32.webp', link: 'https://vimeo.com/1161842938/ce5837da7a', cat: 'Live Archive', wide: true },
+      { t: 'VJ loop', sub: 'Script · 0:16', poster: 'media/hk_vimeo16.webp', link: 'https://vimeo.com/1161834294/401dc1fa88', cat: 'Live Archive', wide: true },
       { pic: 'media/hk_col2.webp' },
       { t: 'VJ loop 6', sub: 'ANY diary', poster: 'media/hk_loop6.webp', link: YT('gYN3ouAp-KY'), cat: 'Live Archive', wide: true },
       { pic: 'media/hk_col3.webp' },
@@ -1301,7 +1302,7 @@ function renderProject(P) {
   const isArt = P.group === 'art', H = (L === 'hy' && HY_P[P.id]) || {};
   $('#pwrap').innerHTML = `
     <button class="back mono" data-back>${tr('← All works')}</button>
-    ${P.banner ? `<figure class="pban"><img src="${P.banner}" alt="" decoding="async"></figure>` : ''}
+    ${P.banner ? `<figure class="pban${P.bannerFull ? ' full' : ''}"><img src="${P.banner}" alt="" decoding="async"></figure>` : ''}
     <div class="phead"><div><span class="mono">${esc(H.kicker || P.kicker)}</span><h1>${esc(ttl(P))}</h1>${P.collab ? `<span class="collab"><i></i>${esc(tr('In collaboration with'))} <b>${esc(tr(P.collab[0]))}</b> · ${esc(tr(P.collab[1]))}</span>` : ''}</div>
       <div class="lead">${(H.lead || P.lead).map(t => t[0] === '#' ? `<p class="lh mono">${esc(tr(t.slice(1)))}</p>` : t[0] === '>' ? `<blockquote>${rich(t.slice(1))}</blockquote>` : `<p>${rich(t)}</p>`).join('')}</div></div>
     ${P.media.length ? `<div class="sessions">${P.media.map(mediaHTML).join('')}</div>` : ''}

@@ -438,10 +438,10 @@ body.in-project .hl,body.info-open .hl,body.contact-open .hl,body.story-open .hl
 #bgv.on{opacity:1}
 #bgv .bgl{position:absolute;inset:-2%;background:#000 center/cover no-repeat;opacity:0;transform:scale(1.06);filter:brightness(.86) saturate(1.12) contrast(1.04);image-rendering:auto;transition:opacity .7s ease,transform 7s cubic-bezier(.2,.7,.2,1)}
 #bgv .bgl.on{opacity:1;transform:scale(1)}
-#bgv .bgc{position:absolute;z-index:1;right:40px;bottom:84px;width:clamp(140px,min(15vw,27vh),300px);height:auto;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65),0 4px 14px rgba(0,0,0,.5);opacity:0;transform:translateY(18px) rotate(6deg) scale(.96);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}   /* a poster laid over the cover, like a collage, in the corner clear of the wheel */
-#bgv .bgc.on{opacity:1;transform:rotate(3.5deg)}
+#bgv .bgc{position:absolute;z-index:1;right:40px;bottom:84px;width:clamp(140px,min(15vw,27vh),300px);height:auto;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65),0 4px 14px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}   /* a poster laid over the cover, like a collage, in the corner clear of the wheel; kept straight */
+#bgv .bgc.on{opacity:1;transform:none}
 body.in-project #bgv .bgc,body.info-open #bgv .bgc,body.contact-open #bgv .bgc,body.story-open #bgv .bgc{opacity:0}   /* only on the cover, gone once the project opens */
-@media (max-width:760px){#bgv .bgc{left:22px;right:auto;top:196px;bottom:auto;width:min(34vw,150px);transform:translateY(12px) rotate(-6deg) scale(.96)}#bgv .bgc.on{transform:rotate(-3.5deg)}}
+@media (max-width:760px){#bgv .bgc{left:20px;right:auto;top:192px;bottom:auto;width:min(34vw,150px)}}   /* phones: inside the frame, under the name, clear of the wheel */
 #bgv::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 47%,transparent 40%,rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,transparent 70%,rgba(0,0,0,.7))}
 #haze,#glow,#dust{transition:opacity .7s}
 body.bg-on #glow,body.bg-on #haze{opacity:.18}#face::before{transition:opacity .7s}body.bg-on #dust{opacity:.5}   /* the violet glow steps back so the picture keeps its own colours */
@@ -984,7 +984,8 @@ const UPCOMING = [];
 // the card on the wheel (computer) and on the phone's crescent shows the same picture that opens at the top of the project page
 const CARD = { 'christmas-art-fair': 'media/caf_1.webp', 'nothing-to-change': 'media/ntch_ex30.webp', 'dream-come-true': 'media/dct_high.webp' };
 for (const P of PROJECTS) { const c = CARD[P.id] || P.banner; if (c) P.card = c; }
-const cover = P => P.card || P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : P.media[0].poster);
+const firstM = P => P.media.find(x => !x.pic);   // the first video of a project (pictures laid between the videos don't count)
+const cover = P => P.card || P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : firstM(P).poster);
 // one card per project on the ring — its main frame; the other videos and pictures live inside the project page
 // Medium: only Concept Art (illustrations included), Character Design and Comics; every other work steps off the ring while Medium is on
 const MEDIA = ['Concept Art', 'Character Design', 'Comics'];   // Medium shows only these four; the other works step aside
@@ -997,9 +998,9 @@ const MED = {};
  ['Comics', 'comic-book alpine-cyclamen morphine']].forEach(([k, ids]) => ids.split(' ').forEach(id => MED[id] = k));
 const mediumOf = (P, cat) => MEDIUM_ALSO[P.id] || (cat !== 'Digital Art' || MED[P.id] === 'Graphic Design' ? '' : MED[P.id] || 'Concept Art');   // illustrations count as concept art
 for (const P of PROJECTS) {
-  const m = (!P.ringArt && P.media[0]) || { poster: P.cover || P.art[0], cat: P.artCat || P.media[0]?.cat };
+  const m = (!P.ringArt && firstM(P)) || { poster: P.cover || P.art[0], cat: P.artCat || firstM(P)?.cat };
   const slot = works.find(w => w.cat === m.cat && !w.project);
-  if (slot) Object.assign(slot, { title: P.title, prev: m.prev, bg: `#111 url(${P.card ? P.card.replace('.webp', '_t.webp') : (m.thumb || m.poster.replace('.webp', '_t.webp'))}) center/cover`, big: P.banner && !P.media[0]?.link ? P.banner : hdOf(m, P),
+  if (slot) Object.assign(slot, { title: P.title, prev: m.prev, bg: `#111 url(${P.card ? P.card.replace('.webp', '_t.webp') : (m.thumb || m.poster.replace('.webp', '_t.webp'))}) center/cover`, big: P.banner && !firstM(P)?.link ? P.banner : hdOf(m, P),
     project: P.id, year: P.year, event: 'Studio', dur: '', kind: 'mix', medium: mediumOf(P, m.cat) });
 }
 for (let i = works.length - 1; i >= 0; i--) if (!works[i].project) works.splice(i, 1);   // only real work on the ring — no empty placeholders

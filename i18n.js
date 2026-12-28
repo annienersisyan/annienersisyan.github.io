@@ -4,7 +4,7 @@ window.HY = {
   // navigation & chrome
   'Work': 'Գործեր', 'Info': 'Մասին', 'Contact': 'Կապ',
   'Sort': 'Դասավորել', 'Category': 'Բաժին', 'Year': 'Տարի', 'Medium': 'Տեխնիկա', 'Event': 'Միջոցառում',
-  'Play showreel': 'Դիտել շոուրիլը', 'Touch draw': 'Նկարիր մատով', 'Draw with your finger': 'Նկարիր մատով', 'works': 'գործ',
+  'Play showreel': 'Դիտել շոուրիլը', 'Touch draw': 'Նկարիր մատով', 'Eternity sign': 'Արևախաչ', 'Rosette': 'Վարդյակ', 'Interlace': 'Հյուսք', '8-point star': 'Ութաթև աստղ', 'Tree of life': 'Կենաց ծառ', 'Vine': 'Խաղողի որթ', 'Paired birds': 'Զույգ թռչուններ', 'Dragon': 'Վիշապ', 'Deer': 'Եղջերու', 'Round dance': 'Շուրջպար', 'Draw with your finger': 'Նկարիր մատով', 'works': 'գործ',
   '← All works': '← Բոլոր գործերը', 'More work': 'Այլ գործեր', 'More collaborations': 'Այլ համագործակցություններ',
   'Coming soon': 'Շուտով', 'from': 'աղբյուր՝', 'Watch on': 'Դիտել',
   'The player opens right here on the live site — this preview cannot load it.': 'Նվագարկիչը բացվում է հենց կայքում — այս նախադիտումը չի կարող այն բեռնել։',

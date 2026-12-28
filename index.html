@@ -527,13 +527,19 @@ body.in-project #cres,body.info-open #cres,body.contact-open #cres,body.story-op
 #draw .close{right:20px;top:18px}
 #draw .dhint{position:absolute;left:0;right:0;top:46%;text-align:center;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .8s}
 #draw.used .dhint{opacity:0}
-#draw .dtools{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,20,20,.7);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#draw .dtools{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(20,20,20,.85);border:1px solid rgba(255,255,255,.14)}
 #draw .dtools button{min-width:40px;height:36px;padding:0 10px;border-radius:999px;font-size:13px;color:rgba(255,255,255,.75)}
 #draw .dtools button.on{background:#fff;color:#000}
 #draw .dtools i{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 2px}
 #draw .dpal span{display:block;width:18px;height:18px;border-radius:50%;background:conic-gradient(#f43,#fd3,#3f8,#3cf,#a4f,#f4c,#f43)}
 #draw .dpal[data-p="1"] span{background:conic-gradient(#7a41aa,#b98be6,#fff,#7a41aa)}
 #draw .dpal[data-p="2"] span{background:conic-gradient(#0ff,#f0f,#0ff)}
+#draw .dpal[data-p="3"] span{background:conic-gradient(#c8202e,#e8a33a,#1f4fa8,#2f8f5b,#f3e3c3,#c8202e)}
+/* the ten Armenian ornament structures: one scrolling row of names above the tools */
+#draw .dpats{position:absolute;left:0;right:0;bottom:calc(max(22px,env(safe-area-inset-bottom)) + 58px);display:flex;gap:6px;overflow-x:auto;padding:4px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#draw .dpats::-webkit-scrollbar{display:none}
+#draw .dpats button{flex:none;height:34px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(20,20,20,.75);color:rgba(255,255,255,.78);font-size:12.5px;white-space:nowrap}
+#draw .dpats button.on{background:#fff;color:#000;border-color:#fff}
 </style>
 <link rel="preload" as="image" href="media/face.webp" fetchpriority="high">
 <link rel="preload" as="image" href="media/face_me.webp">
@@ -615,9 +621,9 @@ body.in-project #cres,body.info-open #cres,body.contact-open #cres,body.story-op
 <section class="ov" id="draw" aria-hidden="true" aria-label="Touch draw">
   <canvas id="drawCv"></canvas>
   <p class="dhint mono" data-t="Draw with your finger">Draw with your finger</p>
-  <div class="dtools" role="group" aria-label="Symmetry">
-    <button data-s="2" aria-label="Mirror">⟷</button><button data-s="5">5</button><button data-s="6m" class="on">6✕2</button><button data-s="12">12</button>
-    <i></i><button class="dpal" aria-label="Colours"><span></span></button><button class="dclr" aria-label="Clear">✕</button>
+  <div class="dpats" role="group" aria-label="Armenian ornament"></div>
+  <div class="dtools" role="group" aria-label="Tools">
+    <button class="dpal" aria-label="Colours"><span></span></button><button class="dclr" aria-label="Clear">✕</button>
   </div>
   <button class="close mono" data-close>Close ✕</button>
 </section>
@@ -2132,21 +2138,75 @@ var MCRES = false;
   requestAnimationFrame(tick);
 })();
 
-/* ---------- phones: touch draw ----------
-   the showreel button opens a dark canvas: every stroke is repeated round the centre (mirror, 5, 6×2 kaleidoscope, 12),
-   in shifting colours with a soft glow, and slowly fades away. left alone, it draws shapes by itself. */
+/* ---------- phones: touch draw — Armenian ornament ----------
+   the showreel button opens a dark canvas. ten structures taken from Armenian ornamental art (eternity sign, Akhtamar rosette,
+   khachkar interlace, eight-point star, tree of life, vine, paired birds, vishap dragon, deer, round dance — the motifs that
+   Armen Kyurkchyan's "Armenian Ornamental Art" collects from churches, khachkars and manuscripts; fourfold turns dominate
+   Armenian medieval ornament). every stroke is repeated in the chosen structure, glows, and slowly fades. left alone, the
+   pen draws the structure's own motif by itself. */
 var drawOpen;
 (() => {
-  const ov = $('#draw'), cv = $('#drawCv'), cx2 = cv.getContext('2d'), pal = ov.querySelector('.dpal');
-  let sym = '6m', P = 0, on = false, raf = 0, lastT = 0, hue = 0, idleT = 0, auto = null, dpr = 1;
+  const ov = $('#draw'), cv = $('#drawCv'), cx2 = cv.getContext('2d'), pal = ov.querySelector('.dpal'), pats = ov.querySelector('.dpats');
+  let P = 0, on = false, raf = 0, lastT = 0, hue = 0, idleT = 0, auto = null, dpr = 1;
   const pts = new Map();
-  const PALS = [h => `hsl(${h % 360},100%,62%)`, h => ['#7a41aa', '#b98be6', '#ffffff', '#9b5fd6'][Math.floor(h / 40) % 4], h => (Math.floor(h / 50) % 2 ? '#00f0ff' : '#ff2bd6')];
+  const PALS = [h => `hsl(${h % 360},100%,62%)`, h => ['#7a41aa', '#b98be6', '#ffffff', '#9b5fd6'][Math.floor(h / 40) % 4], h => (Math.floor(h / 50) % 2 ? '#00f0ff' : '#ff2bd6'),
+    h => ['#c8202e', '#e8a33a', '#1f4fa8', '#2f8f5b', '#f3e3c3'][Math.floor(h / 45) % 5]];   // the last: manuscript colours — cinnabar, ochre gold, lapis, malachite, parchment
+  // ---- motif geometry: unit circle, centre 0,0, y down; one copy, repeated n times round the centre (and mirrored when mir) ----
+  const pol = (r, a) => [r * Math.cos(a), r * Math.sin(a)], UP = -Math.PI / 2;
+  const curve = (f, n = 40) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+  const circ = (cx, cy, r, a0 = 0, a1 = 2 * Math.PI, n = 28) => curve(t => [cx + r * Math.cos(a0 + (a1 - a0) * t), cy + r * Math.sin(a0 + (a1 - a0) * t)], n);
+  const spiral = (cx, cy, r0, a0, turns, dir = 1, n = 40) => curve(t => { const a = a0 + dir * turns * 2 * Math.PI * t, r = r0 * (1 - .85 * t); return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; }, n);
+  const PATS = [
+    { id: 'eternity', name: 'Eternity sign', n: 8, mir: false, draw: () => [        // arevakhach: eight blades turning one way, inside a ring
+      [...curve(t => pol(.9 * t, UP + 1.9 * Math.pow(t, 1.25))), ...curve(t => pol(.9 * (1 - t), UP + .55 + 1.35 * (1 - t)))],
+      curve(t => pol(.95, UP + t * Math.PI / 4), 10)] },
+    { id: 'rosette', name: 'Rosette', n: 12, mir: true, draw: () => [               // Akhtamar: a twelve-petal rosette
+      curve(t => pol(.08 + .72 * t, .2 * Math.sin(Math.PI * t) + UP)),
+      curve(t => pol(.6, UP + t * Math.PI / 12), 6), circ(...pol(.88, UP), .05)] },
+    { id: 'interlace', name: 'Interlace', n: 4, mir: true, draw: () => [            // khachkar interlace: overlapping loops in fourfold turn (p4mm)
+      circ(0, -.42, .36, Math.PI / 2, -Math.PI / 2, 30), circ(0, -.42, .26, Math.PI / 2, -Math.PI / 2, 24),
+      curve(t => pol(.2, UP + t * Math.PI / 4), 8), curve(t => pol(.9, UP + t * Math.PI / 4), 10)] },
+    { id: 'star', name: '8-point star', n: 8, mir: true, draw: () => [               // two squares turned into an eight-point star, a ring in the middle
+      [pol(.92, UP), pol(.62, UP + Math.PI / 8)], [pol(.55, UP), pol(.36, UP + Math.PI / 8)],
+      curve(t => pol(.14, UP + t * Math.PI / 8), 5)] },
+    { id: 'tree', name: 'Tree of life', n: 1, mir: true, draw: () => [               // tree of life: trunk, curling branches, pomegranates
+      [[0, .92], [0, -.72]],
+      [[0, .42], [.22, .3], [.36, .12]], spiral(.4, .03, .1, Math.PI / 2, 1.3, -1),
+      [[0, .02], [.2, -.12], [.3, -.32]], circ(.32, -.4, .08), [[.27, -.48], [.32, -.53], [.37, -.48]],
+      [[0, -.38], [.14, -.5], [.18, -.64]], spiral(.21, -.7, .07, Math.PI / 2, 1.2, -1),
+      circ(0, -.8, .08, Math.PI / 2, -Math.PI / 2, 14), [[.5, .92], [0, .92]]] },
+    { id: 'vine', name: 'Vine', n: 1, mir: true, draw: () => {                       // grapevine: a winding stem, tendrils, clusters
+      const S = curve(t => [.08 + .32 * Math.sin(t * 3 * Math.PI), .9 - 1.75 * t], 60);
+      const g = (x, y) => [[0, 0], [-.06, .1], [.06, .1], [-.12, .2], [0, .2], [.12, .2], [-.06, .3], [.06, .3], [0, .4]].map(([a, b]) => circ(x + a * .6, y + b * .6, .035, 0, 2 * Math.PI, 10));
+      return [S, spiral(.45, .55, .09, 0, 1.4), spiral(.45, -.05, .09, 0, 1.4), ...g(.2, .62), ...g(.2, .02), ...g(.2, -.58)]; } },
+    { id: 'birds', name: 'Paired birds', n: 1, mir: true, draw: () => [              // two birds facing a small tree, as in the manuscripts
+      [[0, .62], [0, -.38]], circ(0, -.47, .08), spiral(.1, -.08, .06, Math.PI, 1.2), [[0, .1], [.1, -.02]],
+      circ(.26, -.24, .07), [[.19, -.25], [.1, -.21], [.19, -.19]],
+      curve(t => [.32 + .3 * t, -.24 + .2 * t + .05 * Math.sin(Math.PI * t)]),
+      curve(t => [.28 + .34 * t, -.17 + .26 * Math.sin(Math.PI * t * .8) - .04 * t]),
+      [[.62, -.04], [.88, -.14], [.84, -.04], [.9, .02], [.62, .05]],
+      curve(t => [.38 + .28 * t, -.12 - .3 * Math.sin(Math.PI * t)]), [[.66, -.12], [.5, -.02]],
+      [[.42, .08], [.4, .22]], [[.5, .07], [.5, .22]]] },
+    { id: 'vishap', name: 'Dragon', n: 4, mir: false, draw: () => [                  // vishap (dragon rug): an S-shaped body, head and curled tail
+      curve(t => pol(.18 + .66 * t, UP + 1.2 * Math.sin(Math.PI * t) - .3), 46), spiral(...pol(.18, UP - .3), .08, 0, 1.2),
+      [pol(.84, UP - .3), pol(.97, UP - .44), pol(.9, UP - .3), pol(.98, UP - .2)],
+      curve(t => pol(.24 + .56 * t, UP + 1.2 * Math.sin(Math.PI * t) - .1), 46)] },
+    { id: 'deer', name: 'Deer', n: 1, mir: true, draw: () => [                       // two deer facing each other
+      [[.18, -.08], [.3, .05], [.62, .05], [.72, -.04]], [[.3, .05], [.28, .42]], [[.38, .05], [.42, .42]], [[.6, .05], [.56, .42]], [[.68, 0], [.74, .42]],
+      [[.72, -.04], [.76, .02]], [[.2, -.06], [.12, -.3], [.06, -.32], [.1, -.38], [.16, -.36]],
+      [[.12, -.38], [.16, -.6], [.28, -.72]], [[.15, -.52], [.05, -.62]], [[.2, -.64], [.24, -.82]], [[.13, -.4], [.3, -.52], [.42, -.58]], [[.3, -.52], [.32, -.66]]] },
+    { id: 'dance', name: 'Round dance', n: 8, mir: false, draw: () => {              // shurjpar: people holding hands round a fire
+      const a = UP, d = Math.PI / 8;
+      return [circ(...pol(.82, a), .06), [pol(.76, a), pol(.5, a)], [pol(.5, a), pol(.34, a - .1)], [pol(.5, a), pol(.34, a + .1)],
+        curve(t => pol(.68 - .04 * Math.sin(Math.PI * t), a - d + 2 * d * t), 12), circ(0, 0, .12, UP, UP + Math.PI / 4, 6)]; } },
+  ];
+  let pat = PATS[0];
+  pats.innerHTML = PATS.map((p, i) => `<button data-k="${i}" data-t="${p.name}"${i ? '' : ' class="on"'}>${tr(p.name)}</button>`).join('');
   function fit() { dpr = Math.min(devicePixelRatio || 1, WEAK ? 1.5 : 2); cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); cx2.fillStyle = '#000'; cx2.fillRect(0, 0, cv.width, cv.height); }
   function seg(x0, y0, x1, y1, w, col) {
-    const W = cv.width, H = cv.height, ox = W / 2, oy = H / 2;
-    const n = sym === '2' ? 1 : sym === '5' ? 5 : sym === '6m' ? 6 : 12, mir = sym === '2' || sym === '6m';
+    const W = cv.width, H = cv.height, ox = W / 2, oy = H / 2, n = pat.n, mir = pat.mir;
     const kk = Math.min(1, 2.6 / Math.sqrt(n * (mir ? 2 : 1)));   // many copies overlap near the centre: each one lighter so it never burns to white
-    cx2.save(); cx2.translate(ox, oy); cx2.globalCompositeOperation = 'lighter'; cx2.lineCap = 'round'; cx2.strokeStyle = col;
+    cx2.save(); cx2.translate(ox, oy); cx2.globalCompositeOperation = 'lighter'; cx2.lineCap = 'round'; cx2.lineJoin = 'round'; cx2.strokeStyle = col;
     for (let k = 0; k < n; k++) for (let m = 0; m < (mir ? 2 : 1); m++) {
       cx2.save(); cx2.rotate(k * 2 * Math.PI / n); if (m) cx2.scale(-1, 1);
       cx2.globalAlpha = .14 * kk; cx2.lineWidth = w * 3.2; cx2.beginPath(); cx2.moveTo(x0 - ox, y0 - oy); cx2.lineTo(x1 - ox, y1 - oy); cx2.stroke();   // glow
@@ -2163,26 +2223,42 @@ var drawOpen;
   cv.addEventListener('pointerdown', e => { const [x, y] = xy(e); pts.set(e.pointerId, { x, y }); try { cv.setPointerCapture(e.pointerId); } catch (_) {} auto = null; idleT = 0; ov.classList.add('used'); });
   cv.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const [x, y] = xy(e); line(p, x, y); idleT = 0; });
   const end = e => pts.delete(e.pointerId); cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
-  ov.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { sym = b.dataset.s; ov.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('on', x === b)); }));
+  pats.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pat = PATS[+b.dataset.k];
+    pats.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    cx2.globalCompositeOperation = 'source-over'; cx2.fillStyle = '#000'; cx2.fillRect(0, 0, cv.width, cv.height); auto = null; idleT = 9; });   // a new structure starts clean and draws its motif straight away
   pal.addEventListener('click', () => { P = (P + 1) % PALS.length; pal.dataset.p = P; });
   ov.querySelector('.dclr').addEventListener('click', () => { cx2.globalCompositeOperation = 'source-over'; cx2.fillStyle = '#000'; cx2.fillRect(0, 0, cv.width, cv.height); });
-  // left alone: a slow pen traces a rose / lissajous figure, so the screen always draws itself
-  function newAuto() { const R = Math.min(cv.width, cv.height) * (.18 + Math.random() * .2);
-    return { a: 1 + Math.floor(Math.random() * 4), b: 2 + Math.floor(Math.random() * 5), ph: Math.random() * 6.28, R, t: 0, life: 5 + Math.random() * 3, p: null }; }
+  // left alone: a slow pen traces the structure's motif, stroke after stroke; the copies round the centre complete the ornament
+  function newAuto() {
+    const R = Math.min(cv.width, cv.height) * .44 * (.92 + Math.random() * .1), ox = cv.width / 2, oy = cv.height / 2;
+    const strokes = pat.draw().map(s => s.map(([x, y]) => [ox + x * R, oy + y * R]));
+    const len = strokes.reduce((a, s) => a + s.reduce((b, p, i) => i ? b + Math.hypot(p[0] - s[i - 1][0], p[1] - s[i - 1][1]) : 0, 0), 0);
+    return { strokes, si: 0, pi: 0, pen: null, speed: len / Math.min(7, Math.max(3.2, len / (R * 1.1))), rest: 0 };
+  }
+  function autoStep(A, dt) {
+    let budget = A.speed * dt;
+    while (budget > 0 && A.si < A.strokes.length) {
+      const s = A.strokes[A.si];
+      if (!A.pen) { A.pen = { x: s[0][0], y: s[0][1] }; A.pi = 1; }
+      if (A.pi >= s.length) { A.si++; A.pen = null; continue; }
+      const [tx, ty] = s[A.pi], d = Math.hypot(tx - A.pen.x, ty - A.pen.y);
+      if (d <= budget) { line(A.pen, tx, ty, 1.7); A.pen.x = tx; A.pen.y = ty; A.pi++; budget -= d; }
+      else { const f = budget / d; line(A.pen, A.pen.x + (tx - A.pen.x) * f, A.pen.y + (ty - A.pen.y) * f, 1.7); budget = 0; }
+    }
+    if (A.si >= A.strokes.length) A.rest += dt;
+  }
   function loop(now) {
     if (!on) return; raf = requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - lastT) / 1000 || .016); lastT = now;
-    cx2.globalCompositeOperation = 'destination-out'; cx2.fillStyle = `rgba(0,0,0,${(dt * .55).toFixed(4)})`; cx2.fillRect(0, 0, cv.width, cv.height);   // everything drawn fades out over a few seconds
+    cx2.globalCompositeOperation = 'destination-out'; cx2.fillStyle = `rgba(0,0,0,${(dt * .4).toFixed(4)})`; cx2.fillRect(0, 0, cv.width, cv.height);   // everything drawn fades out over a few seconds
     idleT += dt;
     if (!pts.size && idleT > 2.2 && !reduce) {
-      if (!auto || auto.t > auto.life) auto = newAuto();
-      const A = auto; A.t += dt;
-      for (let i = 0; i < 3; i++) { const u = (A.t - dt + dt * i / 3) * .9, r = A.R * Math.cos(A.b * u + A.ph);
-        const x = cv.width / 2 + r * Math.cos(A.a * u * .5) * 1.05, y = cv.height / 2 + r * Math.sin(A.a * u * .5);
-        if (!A.p) A.p = { x, y }; else line(A.p, x, y, 1.6); }
+      if (!auto || auto.rest > 2.4) auto = newAuto();
+      autoStep(auto, dt);
     }
   }
   drawOpen = () => { ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); ov.classList.remove('used'); fit(); on = true; idleT = 1.6; auto = null; lastT = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
+    pats.querySelectorAll('button').forEach(b => { b.textContent = tr(b.dataset.t); });
     const close = () => { if (!ov.classList.contains('open')) { on = false; cancelAnimationFrame(raf); obs.disconnect(); } };
     const obs = new MutationObserver(close); obs.observe(ov, { attributes: true, attributeFilter: ['class'] }); };
   addEventListener('resize', () => { if (on) fit(); });

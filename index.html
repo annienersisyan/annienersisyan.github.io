@@ -240,6 +240,8 @@ body.in-project #project{opacity:1;pointer-events:auto;transform:none}
 .pn{display:flex;justify-content:space-between;gap:16px;padding:28px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:clamp(18px,2.4vw,24px);font-weight:500}
 .lead p{margin:0 0 12px}.lead p:first-child{font-size:19px}.lead{font-size:16px;color:#cfcfcf}
 .sess.wide{grid-column:1/-1}
+.sess.pic{margin:0}.sess.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#000}
+.lead strong{color:#fff;font-weight:600}.lead p.lh+p{font-size:19px}.lead p.lh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.stills img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
 .sessions .sess:not(.wide):last-child:nth-child(even){grid-column:auto}
 a.poster{display:block;background:#000 center/cover no-repeat}
@@ -643,17 +645,23 @@ const PROJECTS = [
     specs: [['Year','2026'],['Format','Live visual play to a techno track'],['Music','schèssee'],['Visuals','Annie Nersisyan'],['Tools','Resolume Arena'],['Fields','Concept art · Creative direction · Visual effects'],['Tags','vjing · vj loops · techno']],
     board: 'media/schessee_board.webp' },
   { id: 'w-hayk-karoyi', banner: 'media/ban_hk.webp', title: 'w. Hayk Karoyi', kicker: 'AV project · 2026', year: 2026,
-    lead: ['This VJ project brings together several personal and cultural references.',
-           'Part of the visual loops are dedicated to the cinematic language and collage aesthetics of Sergei Parajanov, whose symbolic compositions and handcrafted visual storytelling strongly influenced the style of the project.',
-           'Another part of the visuals reflects fragments from my personal ANY diary and life experiences. These loops explore memory, emotion, and inner states, translating them into abstract visual moments designed for live performance.',
-           'The project also includes a collaborative section created together with Armenian-Georgian photographer Goga Dzavaryan, where photographic material becomes part of the visual narrative.'],
+    lead: ['#Project concept', 'This VJ project brings together several personal and cultural references.',
+           'Part of the visual loops are dedicated to the cinematic language and collage aesthetics of **Sergei Parajanov**, whose symbolic compositions and handcrafted visual storytelling strongly influenced the style of the project.',
+           'Another part of the visuals reflects fragments from my personal **ANY** diary and life experiences. These loops explore memory, emotion, and inner states, translating them into abstract visual moments designed for live performance.',
+           'The project also includes a collaborative section created together with Armenian-Georgian photographer **Goga Dzavaryan**, where photographic material becomes part of the visual narrative.'],
     media: [
-      { t: 'N1 / ANY', sub: 'VJ content · 0:12', poster: 'media/hk_n1.webp', link: 'https://vimeo.com/1133976516/c734c60c2b', cat: 'Live Archive' },
-      { t: 'VJ loop 5', sub: 'Parajanov collage', poster: 'media/hk_loop5.webp', link: YT('GWGvXoZAlOA'), cat: 'Live Archive' },
+      { pic: 'media/hk_col1.webp' },
+      { t: 'N1 / ANY', sub: 'VJ content · 0:12', poster: 'media/hk_n1.webp', link: 'https://vimeo.com/1133976516/c734c60c2b', cat: 'Live Archive', wide: true },
+      { pic: 'media/hk_ph1.webp' },
+      { t: 'Hayk Karoyi x ANY', sub: 'AV set', poster: 'media/hd_yEVgB37XbrM.webp', link: YT('yEVgB37XbrM'), cat: 'Live Archive', wide: true },
+      { pic: 'media/hk_ph2.webp' },
+      { t: 'VJ loop 5', sub: 'Parajanov collage', poster: 'media/hk_loop5.webp', link: YT('GWGvXoZAlOA'), cat: 'Live Archive', wide: true },
       { t: 'VJ loop', sub: 'Parajanov · 0:32', poster: 'media/hk_vimeo32.webp', link: 'https://vimeo.com/1161842938/ce5837da7a', cat: 'Live Archive' },
       { t: 'VJ loop', sub: 'Script · 0:16', poster: 'media/hk_vimeo16.webp', link: 'https://vimeo.com/1161834294/401dc1fa88', cat: 'Live Archive' },
-      { t: 'VJ loop 6', sub: 'ANY diary', poster: 'media/hk_loop6.webp', link: YT('gYN3ouAp-KY'), cat: 'Live Archive' },
-      { t: 'VJ loop 7', sub: 'ANY diary', poster: 'media/hk_loop7.webp', link: YT('5J2ykOxMsjQ'), cat: 'Live Archive' } ],
+      { pic: 'media/hk_col2.webp' },
+      { t: 'VJ loop 6', sub: 'ANY diary', poster: 'media/hk_loop6.webp', link: YT('gYN3ouAp-KY'), cat: 'Live Archive', wide: true },
+      { pic: 'media/hk_col3.webp' },
+      { t: 'VJ loop 7', sub: 'ANY diary', poster: 'media/hk_loop7.webp', link: YT('5J2ykOxMsjQ'), cat: 'Live Archive', wide: true } ],
     specs: [['Year','2026'],['Format','AV project · VJ loops'],['Music','Hayk Karoyi'],['Visuals','Annie Nersisyan'],['Photography','Goga Dzavaryan (collaborative section)'],['References','Sergei Parajanov · ANY diary'],['Tools','AI · Procreate'],['Fields','Music · Visual effects · Visualization']] },
   { id: 'w-kai-khachatryan-i', banner: 'media/ban_k1.webp', title: 'w. Kai Khachatryan', kicker: 'AV Project · 2026', year: 2026,
     lead: ['AV Project — the first live audiovisual set with Kai Khachatryan. Black-and-white architecture and red grids, played live in Resolume Arena.'],
@@ -1216,6 +1224,7 @@ const YT_MARK = '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="tr
 const VM_MARK = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#1ab7ea"/><path d="M5 8c1.6-1.5 3-2.6 3.6-.6l1.1 4.6c.5 1.4 1 1.4 2.3-.7 1.3-2.2.6-3.3-1-2.4 1-3.4 5.6-3.7 4.4.4-.9 3.1-4.5 7.8-6.2 4.3L7.2 7.9c-.4-.9-.8-.2-1.6.4z" fill="#fff"/></svg>';
 const NOHD = ['_ya96KCOYYc'];   // YouTube posters: the big hd_ still doubles as the poster (one file instead of two); only this one has no hd_
 function mediaHTML(m) {
+  if (m.pic) return `<figure class="sess wide pic"><img src="${esc(m.pic)}" alt="" loading="lazy" decoding="async"></figure>`;   // a picture between the videos, as on Behance
   const e = m.link && embedOf(m.link);
   let inner;
   if (e) {                                   // Behance-style embed: poster first, the player loads in place on click
@@ -1273,6 +1282,7 @@ function projBg() {
   pr.style.setProperty('--ht', Math.max(0, Math.round(top - 28)) + 'px');
 }
 new ResizeObserver(() => projBg()).observe($('#pwrap'));   // pictures above the title load and push it down: follow it
+const rich = t => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');   // **words** in a text are the highlighted ones, shown bold
 function renderProject(P) {
   const yearOf = o => ((o.specs || []).find(([k]) => k === 'Year' || k === 'Years') || [0, o.year])[1];   // only the year stays; the other details are gone
   const desc = (L === 'hy' && HY_P[P.id] && HY_P[P.id].desc) || P.desc || '';             // short description, text to be added later
@@ -1292,7 +1302,7 @@ function renderProject(P) {
     <button class="back mono" data-back>${tr('← All works')}</button>
     ${P.banner ? `<figure class="pban"><img src="${P.banner}" alt="" decoding="async"></figure>` : ''}
     <div class="phead"><div><span class="mono">${esc(H.kicker || P.kicker)}</span><h1>${esc(ttl(P))}</h1>${P.collab ? `<span class="collab"><i></i>${esc(tr('In collaboration with'))} <b>${esc(tr(P.collab[0]))}</b> · ${esc(tr(P.collab[1]))}</span>` : ''}</div>
-      <div class="lead">${(H.lead || P.lead).map(t => t[0] === '>' ? `<blockquote>${esc(t.slice(1))}</blockquote>` : `<p>${esc(t)}</p>`).join('')}</div></div>
+      <div class="lead">${(H.lead || P.lead).map(t => t[0] === '#' ? `<p class="lh mono">${esc(tr(t.slice(1)))}</p>` : t[0] === '>' ? `<blockquote>${rich(t.slice(1))}</blockquote>` : `<p>${rich(t)}</p>`).join('')}</div></div>
     ${P.media.length ? `<div class="sessions">${P.media.map(mediaHTML).join('')}</div>` : ''}
     ${P.art ? (P.artGroups || [{ from: 0, to: P.art.length, cols: P.artCols, wide: P.artWide }]).map(G => `${G.label ? `<p class="glabel mono">${esc(tr(G.label))}</p>` : ''}<div class="gallery${P.artCrop ? ' crop' : ''}${P.artTile ? ' mosaic' : ''}${G.cls ? ' ' + G.cls : ''}" style="--n:${G.cols || Math.min(3, G.to - G.from)}${G.tpl ? `;--tpl:${G.tpl}` : ''}${P.artRatio ? `;--r:${P.artRatio[0]};--rh:${P.artRatio[1]}` : ''}">${(b => G.stack ? `<div class="scol">${b.slice(0, G.stack).join('')}</div><div class="scol">${b.slice(G.stack).join('')}</div>` : b.join(''))(P.art.slice(G.from, G.to).map((src, j) => { const k = G.from + j; return `<button data-k="${k}"${P.artTile ? (P.artTile[k] ? ` class="${P.artTile[k]}"` : '') + (P.artTileCss && P.artTileCss[k] ? ` style="${P.artTileCss[k]}"` : '') : ((c => c ? ` class="${c}"` : '')([(G.wide || []).includes(k) ? 'w' : '', (P.artCls || [])[k] || ''].join(' ').trim()))} aria-label="Open ${esc(P.title)} ${k + 1} of ${P.art.length}">${P.artTile && /\broll\b/.test(P.artTile[k] || '') ? `<span class="roll"><i>${P.artVid && P.artVid[k] ? `<video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(P.title)} — ${k + 1}"></video><video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>` : `<img src="${esc(src)}" alt="${esc(P.title)} — ${k + 1}" loading="lazy" decoding="async"><img src="${esc(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async">`}</i></span>` : P.artVid && P.artVid[k] ? `<video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(P.title)} — ${k + 1}"></video>` : `<img src="${esc(P.artThumb ? P.artThumb(src, (G.wide || []).includes(k)) : src)}" alt="${esc(P.title)} — ${k + 1}" loading="lazy" decoding="async">`}</button>`; }))}</div>`).join('') : ''}
     ${P.stills ? `<div class="stills">${P.stills.map(i => `<img src="${esc(i)}" alt="Still from ${esc(P.title)}" loading="lazy">`).join('')}</div>` : ''}

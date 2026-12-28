@@ -292,6 +292,7 @@ a.mcard{color:inherit}.mcard.soon i{background:repeating-linear-gradient(135deg,
 .gallery.crop img{aspect-ratio:4/3;object-fit:cover}.gallery.crop button.w img{aspect-ratio:21/9}   /* exhibition photos: one even grid */
 .gallery video{display:block;width:100%;height:auto;border:1px solid var(--line);background:#000}.gallery button:has(video){cursor:default}   /* a short clip that plays on its own, like a gif */
 .gallery.center{grid-template-columns:minmax(0,1fr);width:calc(50% - 8px);margin:0 auto}
+.gallery.reel{grid-template-columns:minmax(0,1fr);width:min(340px,72%);margin:0 auto}   /* an upright reel, small, in the middle */
 .gallery button.neg img{animation:negflip 9s ease-in-out infinite}
 .gallery.merge{padding-block:var(--mp,0px)}.gallery.merge button{will-change:transform,filter}   /* room above and below for the left mood to swell into */
 .gallery.merge button{transform-origin:0 50%;animation:14s ease-in-out infinite alternate}   /* every step eases in and out, and the whole thing plays back in reverse */
@@ -691,7 +692,7 @@ const PROJECTS = [
     art: [2, 3, 7, 1, 4, 6, 5, 8].map(i => `media/lsee_b${i}.webp`),   // stills from the Behance page; a click opens them large
     artTile: ['b', '', '', 'h', 'h', 'b r', '', ''], artRatio: ['4/3', '1.75/1'],   // big/small mosaic, frames closer to the stills' own shape
     specs: [['Year','2026'],['Format','Audio-visual performance · live sound + live visuals'],['Directed / live set','OTAR Narek Buniatian'],['VJ / Visuals','ANY'],['Fields','Performing arts · Set design · Visual effects'],['Tags','AV project · vjing · live music · concept art']] },
-  { id: 'epicure', banner: 'media/ban_ep2.webp', title: 'EPICURE', kicker: 'ReOpening · VJ project · 2026', year: 2026,
+  { id: 'epicure', banner: 'media/ban_ep2.webp', title: 'EPICURE', kicker: 'ReOpening · VJ project · 2025', year: 2025,
     lead: ['ReOpening — VJ project for the Epicure reopening: visuals for the night\'s DJ sets, made in Resolume Arena, Procreate and AI.'],
     media: [
       { t: 'Epicure', sub: 'ReOpening · 0:56', poster: 'media/ep_epicure.webp', video: 'media/ep_reopen2.mp4', link: YT('UyXbR2BDyGE'), cat: 'Live Archive', wide: true },
@@ -699,8 +700,9 @@ const PROJECTS = [
       { t: 'Jianjerr x ANY', sub: 'DJ set', poster: 'media/ep_jianjerr.webp', link: YT('c7MlZGUxQc4'), cat: 'Live Archive' },
       { t: 'GFRND x MAXWELL x ANY', sub: 'DJ set', poster: 'media/ep_gfrnd.webp', link: YT('HBQ2R75NZoQ'), cat: 'Live Archive' },
       { t: 'otar x ANY', sub: 'DJ set', poster: 'media/ep_otar.webp', link: YT('Zf9AXKcA7ec'), cat: 'Live Archive' } ],
+    art: ['media/ep_reel.webp'], artVid: { 0: 'media/ep_reel.mp4' }, artGroups: [{ from: 0, to: 1, cols: 1, cls: 'reel' }],   // the Epicure reel, playing on its own like a gif
     stills: ['media/ep_still1.webp','media/ep_still2.webp'],
-    specs: [['Year','2026'],['Event','Epicure — ReOpening'],['Format','VJ project · club / festival'],['With','Jianjerr · GFRND · MAXWELL · otar'],['Visuals','Annie Nersisyan'],['Tools','Resolume Arena · Procreate · AI'],['Tags','vj loops · club · festival · event · concept art']] },
+    specs: [['Year','2025'],['Event','Epicure — ReOpening'],['Format','VJ project · club / festival'],['With','Jianjerr · GFRND · MAXWELL · otar'],['Visuals','Annie Nersisyan'],['Tools','Resolume Arena · Procreate · AI'],['Tags','vj loops · club · festival · event · concept art']] },
   { id: 'ny-25', title: 'NY25 Rambalkoshe', kicker: 'DJ / VJ / rave · 2025', year: 2025,
     lead: ['New Year 2025 — a night of DJ sets, live visuals and rave, cut into a short recap.'],
     media: [ { t: 'NY25 Rambalkoshe', sub: 'Recap · 2:21', poster: 'media/hd_bC0lSXDy7d0.webp', link: YT('bC0lSXDy7d0'), cat: 'Live Archive', wide: true },

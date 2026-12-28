@@ -153,6 +153,29 @@ body.info-open .bar{opacity:0;pointer-events:none}
 #infoPanel{position:fixed;left:0;right:0;top:0;z-index:4;padding:92px 40px 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-items:start;
   background:linear-gradient(#000 0,#000 86%,rgba(0,0,0,0));transform:translateY(-104%);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 body.info-open #infoPanel{transform:none;opacity:1;pointer-events:auto}
+/* For Sale: choosing a piece opens it big (with arrows when it has more pictures); the message window rises under it */
+#sv{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.93);opacity:0;pointer-events:none;transition:opacity .35s;--ch:290px}
+body.sale-view #sv{opacity:1;pointer-events:auto}
+#sv .svbox{position:absolute;top:84px;left:84px;right:84px;bottom:calc(var(--ch) + 34px);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+#sv .svbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 0 60px rgba(122,65,170,.25);transition:opacity .25s}
+#sv .svbox img.fade{opacity:0}
+#sv .svp,#sv .svn{position:absolute;top:calc((84px + 100% - var(--ch) - 34px) / 2);width:52px;height:52px;margin-top:-26px;border-radius:50%;border:1px solid #444;background:rgba(0,0,0,.5);color:#fff;font-size:20px;cursor:pointer;display:none}
+#sv .svp{left:18px}#sv .svn{right:18px}#sv.multi .svp,#sv.multi .svn{display:block}
+#sv .svp:hover,#sv .svn:hover{border-color:var(--uv)}
+#sv .svdots{position:absolute;left:0;right:0;bottom:calc(var(--ch) + 14px);display:none;justify-content:center;gap:8px}#sv.multi .svdots{display:flex}
+#sv .svdots i{width:6px;height:6px;border-radius:50%;background:#555}#sv .svdots i.on{background:var(--uv)}
+#sv .svcap{position:absolute;left:40px;top:84px;display:flex;flex-direction:column;gap:6px;max-width:calc(50% - 120px)}
+#sv .svcap b{font-size:22px;font-weight:600;color:#fff}#sv .svcap .mono{color:var(--muted)}
+#sv .svx{position:absolute;right:40px;top:84px;background:none;border:0;color:var(--muted);font:12px var(--mono);letter-spacing:.14em;cursor:pointer}#sv .svx:hover{color:#fff}
+body.sale-view #contactPanel{top:auto;bottom:18px;transform-origin:bottom center;transform:translateX(-50%) translateY(18px) scale(.97)}
+body.sale-view.contact-open #contactPanel{transform:translateX(-50%)}
+@media (max-width:760px){
+  #sv .svbox{top:118px;left:12px;right:12px;bottom:calc(var(--ch) + 30px)}
+  #sv .svcap{left:20px;top:64px;max-width:calc(100% - 110px)}#sv .svcap b{font-size:17px}#sv .svx{right:20px;top:66px}
+  #sv .svp,#sv .svn{width:40px;height:40px;margin-top:-20px;font-size:16px;background:rgba(0,0,0,.6)}#sv .svp{left:8px}#sv .svn{right:8px}
+  #sv .svdots{bottom:calc(var(--ch) + 12px)}
+  body.sale-view #contactPanel{bottom:10px}
+}
 /* contact: a chat window that drops from under "Contact", on the right of the screen */
 #contactPanel{position:fixed;top:74px;left:50%;z-index:6;width:min(440px,calc(100vw - 24px));display:block;
   transform:translateX(-50%) translateY(-14px) scale(.96);transform-origin:top center;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .35s;
@@ -597,6 +620,7 @@ body.in-project #cres,body.info-open #cres,body.contact-open #cres,body.story-op
 </section>
 
 <section id="infoPanel" aria-hidden="true" aria-label="Info"></section>
+<div id="sv" aria-hidden="true" role="dialog" aria-label="For sale"><div class="svcap"><span class="mono"></span><b></b></div><button class="svx">CLOSE ✕</button><div class="svbox"><img alt=""></div><button class="svp" aria-label="Previous">←</button><button class="svn" aria-label="Next">→</button><div class="svdots"></div></div>
 <section id="contactPanel" aria-hidden="true" aria-label="Contact"></section>
 <section id="project" aria-hidden="true"><div class="pwrap" id="pwrap"></div></section>
 
@@ -1095,14 +1119,41 @@ const BGPOS = { 'media/print_7.webp': '50% 14%', 'media/print_6.webp': '50% 8%',
   'media/sale_coffee.webp': '50% 0%', 'media/sale_up_there.webp': '50% 12%' };
 let saleSlide = 0, saleSlideT = 0;
 const ring2 = $('#ring2'); let spin2 = 0;
+/* ---------- For Sale: the chosen piece, big, with the message window under it ---------- */
+const sv = $('#sv'); let svW = null, svK = 0;
+function svShow(k) {
+  const im = sv.querySelector('.svbox img'), L2 = svW.imgs.length; svK = (k + L2) % L2;
+  im.classList.add('fade'); const src = svW.imgs[svK];
+  const n = new Image(); n.onload = n.onerror = () => { im.src = src; im.alt = svW.title; im.classList.remove('fade'); }; n.src = src;
+  sv.querySelectorAll('.svdots i').forEach((d, j) => d.classList.toggle('on', j === svK));
+}
+function svFit() { const p = $('#contactPanel'); if (p && p.offsetHeight) sv.style.setProperty('--ch', p.offsetHeight + 'px'); }
+function openSale(w) {
+  svW = { title: w.title, imgs: (w.imgs && w.imgs.length ? w.imgs : [w.img]) };
+  sv.querySelector('.svcap b').textContent = w.title; sv.querySelector('.svcap .mono').textContent = tr('For Sale');
+  sv.querySelector('.svx').textContent = tr('CLOSE ✕');
+  sv.classList.toggle('multi', svW.imgs.length > 1);
+  sv.querySelector('.svdots').innerHTML = svW.imgs.map(() => '<i></i>').join('');
+  document.body.classList.add('sale-view'); sv.setAttribute('aria-hidden', 'false'); svShow(0);
+  location.hash = 'contact';
+  setTimeout(() => { svFit(); const t = $('#contactPanel textarea'); if (t) { t.value = tr('Hi! I’m interested in') + ` “${w.title}” (${tr('For Sale')}). `; if (!coarse) t.focus(); } }, 350);
+}
+function closeSale() { if (!document.body.classList.contains('sale-view')) return; document.body.classList.remove('sale-view'); sv.setAttribute('aria-hidden', 'true'); }
+sv.addEventListener('click', e => {
+  if (e.target.closest('.svp')) return svShow(svK - 1);
+  if (e.target.closest('.svn')) return svShow(svK + 1);
+  if (e.target.closest('.svx') || !e.target.closest('.svbox img')) location.hash = '';
+});
+{ let sx = null; sv.addEventListener('pointerdown', e => { sx = e.clientX; }); sv.addEventListener('pointerup', e => { if (sx === null || !svW || svW.imgs.length < 2) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) svShow(svK + (dx < 0 ? 1 : -1)); }); }
+addEventListener('keydown', e => { if (!document.body.classList.contains('sale-view') || !svW) return; if (e.key === 'ArrowRight') svShow(svK + 1); if (e.key === 'ArrowLeft') svShow(svK - 1); });
+addEventListener('resize', () => { if (document.body.classList.contains('sale-view')) svFit(); });
 SALE.forEach((w, i) => {
   w.a = i / SALE.length * Math.PI * 2;
   const el = document.createElement('div'); el.className = 'card'; el.innerHTML = '<b class="win"></b><i class="ffr"></i>';
   el.querySelector('.win').style.background = `#111 url(${w.thumb}) ${BGPOS[w.img] || 'center'}/cover`; el.style.setProperty('--g', 0); w.el = el;
   el.addEventListener('pointerenter', () => { if (dragging || coarse) return; w.hot = true; el.classList.add('hot'); cur.classList.add('big'); });
   el.addEventListener('pointerleave', () => { if (coarse) return; w.hot = false; el.classList.remove('hot'); cur.classList.remove('big'); });
-  el.addEventListener('click', () => { if (moved) return; if (coarse && !w.hot) return bringToFocus(w.a); location.hash = 'contact';
-    setTimeout(() => { const t = $('#contactPanel textarea'); if (t) { t.value = tr('Hi! I’m interested in') + ` “${w.title}” (${tr('For Sale')}). `; t.focus(); } }, 350); });
+  el.addEventListener('click', () => { if (moved) return; if (coarse && !w.hot) return bringToFocus(w.a); openSale(w); });
   ring2.appendChild(el);
 });
 const saleLabel = document.createElement('button'); saleLabel.className = 'label sale'; saleLabel.dataset.t = 'For Sale'; saleLabel.textContent = tr('For Sale');
@@ -1501,6 +1552,7 @@ function route() {
   const P = PROJECTS.find(p => '#' + p.id === location.hash) || MXP.find(p => '#' + p.id === location.hash);
   const infoOpen = location.hash === '#info', contactOpen = location.hash === '#contact', info = false;
   if (infoOpen) buildInfoPanel(); if (contactOpen) { renderContact(); }
+  if (!contactOpen) closeSale();
   document.body.classList.toggle('info-open', infoOpen); $('#infoPanel').setAttribute('aria-hidden', String(!infoOpen));
   document.body.classList.toggle('contact-open', contactOpen); $('#contactPanel').setAttribute('aria-hidden', String(!contactOpen));
   for (const a of document.querySelectorAll('[data-nav]')) a.classList.toggle('u', a.dataset.nav === (location.hash === '#contact' ? 'contact' : infoOpen ? 'info' : 'work'));
@@ -2009,8 +2061,7 @@ var MCRES = false;
   sw.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === sec) return; build(+b.dataset.i); });
   function open(it) {
     if (it.project) { location.hash = it.project; return; }
-    location.hash = 'contact';
-    setTimeout(() => { const t = $('#contactPanel textarea'); if (t) { t.value = tr('Hi! I’m interested in') + ` “${it.title}” (${tr('For Sale')}). `; t.focus(); } }, 350);
+    openSale(it);
   }
   cres.addEventListener('pointerdown', e => { if (e.button > 0) return; drag = { x: e.clientX, x0: e.clientX, t: performance.now(), moved: false, el: e.target.closest('.cc') }; v = 0; lastIn = performance.now(); });
   addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, now = performance.now();

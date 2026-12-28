@@ -3,20 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ANY — Annie Nersisyan</title>
-<meta name="description" content="ANY (Annie Nersisyan) — visual artist and VJ working across live visuals, street art, hand drawing and AI.">
+<title>Annie Nersisyan (ANY) — Visual Artist &amp; VJ</title>
+<meta name="description" content="Annie Nersisyan (ANY, Ani Nersisyan, Անի Ներսիսյան) — visual artist and VJ from Yerevan, Armenia: live visuals for club and festival stages, art installations, murals, street art, hand drawing and AI. Portfolio, works for sale and contact.">
+<meta name="author" content="Annie Nersisyan">
+<script>if (/\.github\.io$/.test(location.hostname)) location.replace('https://anynersisyan.com/' + location.search + location.hash);   // one home for the site: the GitHub copy sends visitors (and search engines) to anynersisyan.com</script>
 <meta property="og:type" content="website">
-<meta property="og:title" content="ANY — Annie Nersisyan">
+<meta property="og:site_name" content="Annie Nersisyan (ANY)">
+<meta property="og:title" content="Annie Nersisyan (ANY) — Visual Artist &amp; VJ">
 <meta property="og:description" content="Visual artist and VJ working across live visuals, street art, hand drawing and AI.">
 <meta property="og:image" content="https://anynersisyan.com/media/og.jpg">
 <meta property="og:url" content="https://anynersisyan.com/">
 <link rel="canonical" href="https://anynersisyan.com/">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Person","@id":"https://anynersisyan.com/#person","name":"Annie Nersisyan","alternateName":["Ani Nersisyan","Any Nersisyan","ANY","Անի Ներսիսյան"],
+  "url":"https://anynersisyan.com/","jobTitle":"Visual artist and VJ",
+  "description":"Visual artist and VJ working across live visuals, street art, hand drawing and AI: animated art installations, live visuals for club and festival stages, live performance, murals, graffiti and fine art.",
+  "address":{"@type":"PostalAddress","addressLocality":"Yerevan","addressCountry":"AM"},
+  "knowsAbout":["VJing","Live visuals","Art installations","Street art","Murals","Graffiti","Fine art","Printmaking","AI art","Resolume Arena","TouchDesigner"],
+  "sameAs":["https://instagram.com/anynersisyan","https://www.behance.net/aninersisyan","https://linkedin.com/in/ani-nersisyan-b151a6197","https://www.youtube.com/@anydreamerwithyan"]},
+ {"@type":"WebSite","@id":"https://anynersisyan.com/#website","url":"https://anynersisyan.com/","name":"Annie Nersisyan (ANY)","alternateName":["ANY — Annie Nersisyan","Ani Nersisyan","Any Nersisyan"],"inLanguage":["en","hy"],"publisher":{"@id":"https://anynersisyan.com/#person"}}
+]}
+</script>
 <link rel="icon" type="image/png" href="media/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Noto+Sans+Armenian:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+.sro{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 /* VOICE: a VJ's portfolio at night — quiet chrome, the work does the glowing.
    IDEA: a rolodex of every work, spinning like a deck of clips in a VJ set.
    PICTURE: a live 3D ring of 110 cards; hover previews, click opens, sort reshuffles.
@@ -546,6 +561,10 @@ body.in-project #cres,body.info-open #cres,body.contact-open #cres,body.story-op
 <link rel="preload" as="image" href="media/face_me.webp">
 </head>
 <body>
+<!-- who this is, in plain words, for search engines and screen readers (the same words as the Info page) -->
+<div class="sro"><h1>Annie Nersisyan (ANY) — visual artist and VJ</h1>
+<p>Annie Nersisyan, also written Ani Nersisyan or Any Nersisyan (Անի Ներսիսյան), is a visual artist and VJ from Yerevan, Armenia, working across live visuals, street art, hand drawing and AI. She creates animated art installations and live visuals for club and festival stages, paints murals and graffiti and makes fine art.</p>
+<p><a href="https://instagram.com/anynersisyan">Instagram</a> · <a href="https://www.behance.net/aninersisyan">Behance</a> · <a href="https://linkedin.com/in/ani-nersisyan-b151a6197">LinkedIn</a> · <a href="https://www.youtube.com/@anydreamerwithyan">YouTube</a></p></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <!-- slow water ripple for a sketch: drifting noise pushes the lines (and the frame's edge) about -->
   <filter id="fx-wave" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
@@ -1553,7 +1572,7 @@ $('#social').innerHTML = INFO.links.map(([n, h, u]) => `<a href="${esc(u)}" targ
 for (const a of $('#social').querySelectorAll('a')) { a.addEventListener('pointerenter', () => cur.classList.add('big')); a.addEventListener('pointerleave', () => cur.classList.remove('big')); }
 /* ---------- language: EN / ՀԱՅ ---------- */
 function setCount() { const sl = document.body.classList.contains('sale-on'), n = sl ? SALE.length : works.filter(w => !w.out).length;
-  $('#count').textContent = sl ? (L === 'hy' ? `${n} ${HY.works} վաճառքի · © 2026` : `${n} works for sale · © 2026`) : (L === 'hy' ? `${n} ${HY.works} · © 2026` : `${n} works · © 2026`); }
+  $('#count').textContent = sl ? (L === 'hy' ? `${n} ${HY.works} վաճառքի · © 2026 Անի Ներսիսյան` : `${n} works for sale · © 2026 Annie Nersisyan`) : (L === 'hy' ? `${n} ${HY.works} · © 2026 Անի Ներսիսյան` : `${n} works · © 2026 Annie Nersisyan`); }
 function applyLang(lang, rebuild) {
   L = lang; try { localStorage.setItem('any-lang', lang); } catch (_) {}
   document.documentElement.lang = lang; document.body.classList.toggle('hy', lang === 'hy');

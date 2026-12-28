@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "any-portfolio-five.vercel.app" }], "destination": "https://anynersisyan.com/$1", "permanent": true }
+  ]
+}

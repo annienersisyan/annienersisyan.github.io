@@ -636,7 +636,10 @@ const hdOf = m => { const y = (m.link || '').match(/[?&]v=([\w-]{11})/); return 
 const PROJECTS = [
   { id: 'w-schessee', banner: 'media/ban_sch.webp', title: 'w. schèssee', kicker: 'AV collaboration · 2026', year: 2026,
     lead: ['AV project collaboration with a talented artist, combining techno music and visuals.'],
-    media: [], cover: 'media/schessee_board.webp', artCat: 'Live Archive',
+    media: [
+      { t: 'schèssee x ANY', sub: 'AV set', poster: 'media/hd_O77ZVsN5g3A.webp', link: YT('O77ZVsN5g3A'), cat: 'Live Archive', wide: true },
+      { t: 'schèssee x ANY II', sub: 'AV set', poster: 'media/hd_LL_SZmaM41I.webp', link: YT('LL_SZmaM41I'), cat: 'Live Archive', wide: true } ],
+    cover: 'media/schessee_board.webp', artCat: 'Live Archive',
     specs: [['Year','2026'],['Format','Live visual play to a techno track'],['Music','schèssee'],['Visuals','Annie Nersisyan'],['Tools','Resolume Arena'],['Fields','Concept art · Creative direction · Visual effects'],['Tags','vjing · vj loops · techno']],
     board: 'media/schessee_board.webp' },
   { id: 'w-hayk-karoyi', banner: 'media/ban_hk.webp', title: 'w. Hayk Karoyi', kicker: 'AV project · 2026', year: 2026,

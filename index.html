@@ -156,7 +156,7 @@ body.info-open .bar{opacity:0;pointer-events:none}
   background:linear-gradient(#000 0,#000 86%,rgba(0,0,0,0));transform:translateY(-104%);opacity:0;pointer-events:none;transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .6s}
 body.info-open #infoPanel{transform:none;opacity:1;pointer-events:auto}
 /* For Sale: choosing a piece opens it big (with arrows when it has more pictures); the message window rises under it */
-#sv{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.93);opacity:0;pointer-events:none;transition:opacity .35s;--ch:290px}
+#sv{position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.93);opacity:0;pointer-events:none;transition:opacity .35s;--ch:290px;touch-action:none}   /* the finger slides the pictures; the page itself does not pan */
 body.sale-view #sv{opacity:1;pointer-events:auto}
 #sv .svbox{position:absolute;top:84px;left:84px;right:84px;bottom:calc(var(--ch) + 34px);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
 #sv .svbox img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 0 60px rgba(122,65,170,.25);transition:opacity .25s}
@@ -171,6 +171,7 @@ body.sale-view #sv{opacity:1;pointer-events:auto}
 #sv .svx{position:absolute;right:40px;top:84px;background:none;border:0;color:var(--muted);font:12px var(--mono);letter-spacing:.14em;cursor:pointer}#sv .svx:hover{color:#fff}
 body.sale-view #contactPanel{top:auto;bottom:18px;transform-origin:bottom center;transform:translateX(-50%) translateY(18px) scale(.97)}
 body.sale-view.contact-open #contactPanel{transform:translateX(-50%)}
+body.sale-view.contact-open #stage{transform:none}   /* the wheel stays put under the dark viewer: nothing to animate behind it */
 @media (max-width:760px){
   #sv .svbox{top:118px;left:12px;right:12px;bottom:calc(var(--ch) + 30px)}
   #sv .svcap{left:20px;top:64px;max-width:calc(100% - 110px)}#sv .svcap b{font-size:17px}#sv .svx{right:20px;top:66px}
@@ -1141,13 +1142,16 @@ const ring2 = $('#ring2'); let spin2 = 0;
 const sv = $('#sv'); let svW = null, svK = 0;
 function svShow(k) {
   const im = sv.querySelector('.svbox img'), L2 = svW.imgs.length; svK = (k + L2) % L2;
-  im.classList.add('fade'); const src = svW.imgs[svK];
-  const n = new Image(); n.onload = n.onerror = () => { im.src = src; im.alt = svW.title; im.classList.remove('fade'); }; n.src = src;
+  const src = svW.imgs[svK], quick = svK === 0 && svW.thumb;
+  if (quick) { im.src = quick; im.alt = svW.title; im.classList.remove('fade'); } else im.classList.add('fade');   // the light copy (already on the card) shows at once
+  const n = new Image(); n.onload = n.onerror = () => { if (svW.imgs[svK] !== src) return; im.src = src; im.alt = svW.title; im.classList.remove('fade'); }; n.src = src;
   sv.querySelectorAll('.svdots i').forEach((d, j) => d.classList.toggle('on', j === svK));
 }
 function svFit() { const p = $('#contactPanel'); if (p && p.offsetHeight) sv.style.setProperty('--ch', p.offsetHeight + 'px'); }
+let svAt = 0;
 function openSale(w) {
-  svW = { title: w.title, imgs: (w.imgs && w.imgs.length ? w.imgs : [w.img]) };
+  svAt = performance.now();
+  svW = { title: w.title, imgs: (w.imgs && w.imgs.length ? w.imgs : [w.img]), thumb: w.thumb };
   sv.querySelector('.svcap b').textContent = w.title; sv.querySelector('.svcap .mono').textContent = tr('For Sale');
   sv.querySelector('.svx').textContent = tr('CLOSE ✕');
   sv.classList.toggle('multi', svW.imgs.length > 1);
@@ -1158,6 +1162,7 @@ function openSale(w) {
 }
 function closeSale() { if (!document.body.classList.contains('sale-view')) return; document.body.classList.remove('sale-view'); sv.setAttribute('aria-hidden', 'true'); }
 sv.addEventListener('click', e => {
+  if (performance.now() - svAt < 600) return;   // the click a phone sends right after the tap that opened it
   if (e.target.closest('.svp')) return svShow(svK - 1);
   if (e.target.closest('.svn')) return svShow(svK + 1);
   if (e.target.closest('.svx') || !e.target.closest('.svbox img')) location.hash = '';
@@ -2128,8 +2133,8 @@ var MCRES = false;
       setT(e, 'width', cw + 'px'); setT(e, 'height', ch + 'px');
       setT(e, 'transform', `translate(${(x - cw / 2).toFixed(1)}px,${(y - ch / 2).toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(3)})`);
       setT(e, 'opacity', Math.max(0, o).toFixed(2)); setT(e, 'zIndex', String(100 - Math.round(a * 30))); setT(e, 'pointerEvents', '');
-      const gq = Math.min(1, Math.round(a * 2.2 * 10) / 10);   // the black-and-white fade moves in 10 steps: a filter change repaints the card, so it should not change every frame
-      setT(e, 'filter', `grayscale(${gq}) brightness(${(1 - Math.min(.45, gq * .136)).toFixed(2)})`);
+      const gq = Math.round(Math.min(1, a * 2.2) * 2) / 2;   // black-and-white in three steps only (front / half / away): each filter change repaints a card, so swiping changes it as rarely as possible
+      setT(e, 'filter', gq ? `grayscale(${gq}) brightness(${(1 - gq * .136).toFixed(3)})` : 'none');
       e.classList.toggle('f', k === fi);
     });
     const nt = `${fi + 1} / ${items.length}`; if (num.textContent !== nt) num.textContent = nt;

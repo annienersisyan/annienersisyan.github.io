@@ -186,7 +186,17 @@ body.sale-view #sv{opacity:1;pointer-events:auto}
 #sv .svx{position:absolute;right:40px;top:84px;background:none;border:0;color:var(--muted);font:12px var(--mono);letter-spacing:.14em;cursor:pointer}#sv .svx:hover{color:#fff}
 body.sale-view #contactPanel{top:auto;bottom:18px;transform-origin:bottom center;transform:translateX(-50%) translateY(18px) scale(.97)}
 body.sale-view.contact-open #contactPanel{transform:translateX(-50%)}
-body.sale-view.contact-open #stage{transform:none}   /* the wheel stays put under the dark viewer: nothing to animate behind it */
+body.sale-view.contact-open #stage{transform:none}
+/* the message window under a piece stays small, so the piece gets the room: a short, scrolling thread; on phones a slimmer header */
+body.sale-view #contactPanel .thread{max-height:96px;padding:10px 14px;gap:8px}
+@media (max-width:760px){body.sale-view #contactPanel .ch small{display:none}body.sale-view #contactPanel .ch{padding-top:10px;padding-bottom:10px}body.sale-view #contactPanel .thread{max-height:70px}}
+/* zoom: a tap on the piece fills the screen with it; pinch / double-tap / wheel to come close, drag to look around */
+#sv .svbox img{cursor:zoom-in;transform-origin:50% 50%;will-change:transform}
+#sv .svz{display:none;position:absolute;right:24px;bottom:22px;z-index:2;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.7);color:#fff;font:12px var(--mono);letter-spacing:.12em;cursor:pointer}
+body.sv-zoom #sv .svbox{top:64px;left:0;right:0;bottom:0}body.sv-zoom #sv .svbox img{cursor:grab;box-shadow:none}
+body.sv-zoom #sv .svcap,body.sv-zoom #sv .svx,body.sv-zoom #sv .svdots{display:none}body.sv-zoom #sv .svz{display:block}
+body.sv-zoom #sv .svp,body.sv-zoom #sv .svn{top:50%}
+body.sv-zoom #contactPanel{opacity:0!important;pointer-events:none!important}   /* the wheel stays put under the dark viewer: nothing to animate behind it */
 @media (max-width:760px){
   #sv .svbox{top:118px;left:12px;right:12px;bottom:calc(var(--ch) + 30px)}
   #sv .svcap{left:20px;top:64px;max-width:calc(100% - 110px)}#sv .svcap b{font-size:17px}#sv .svx{right:20px;top:66px}
@@ -649,7 +659,7 @@ body.in-project #cres,body.info-open #cres,body.contact-open #cres,body.story-op
 </section>
 
 <section id="infoPanel" aria-hidden="true" aria-label="Info"></section>
-<div id="sv" aria-hidden="true" role="dialog" aria-label="For sale"><div class="svcap"><span class="mono"></span><b></b></div><button class="svx">CLOSE ✕</button><div class="svbox"><img alt=""></div><button class="svp" aria-label="Previous">←</button><button class="svn" aria-label="Next">→</button><div class="svdots"></div></div>
+<div id="sv" aria-hidden="true" role="dialog" aria-label="For sale"><div class="svcap"><span class="mono"></span><b></b></div><button class="svx">CLOSE ✕</button><div class="svbox"><img alt=""></div><button class="svp" aria-label="Previous">←</button><button class="svn" aria-label="Next">→</button><div class="svdots"></div><button class="svz" data-t="Back">Back</button></div>
 <section id="contactPanel" aria-hidden="true" aria-label="Contact"></section>
 <section id="project" aria-hidden="true"><div class="pwrap" id="pwrap"></div></section>
 
@@ -1160,6 +1170,7 @@ const ring2 = $('#ring2'); let spin2 = 0;
 /* ---------- For Sale: the chosen piece, big, with the message window under it ---------- */
 const sv = $('#sv'); let svW = null, svK = 0;
 function svShow(k) {
+  if (typeof Z !== 'undefined') { Z.s = 1; Z.x = Z.y = 0; svIm.style.transform = ''; }
   const im = sv.querySelector('.svbox img'), L2 = svW.imgs.length; svK = (k + L2) % L2;
   const src = svW.imgs[svK], quick = svK === 0 && svW.thumb;
   if (quick) { im.src = quick; im.alt = svW.title; im.classList.remove('fade'); } else im.classList.add('fade');   // the light copy (already on the card) shows at once
@@ -1171,7 +1182,7 @@ let svAt = 0;
 function openSale(w) {
   svAt = performance.now();
   svW = { title: w.title, imgs: (w.imgs && w.imgs.length ? w.imgs : [w.img]), thumb: w.thumb };
-  sv.querySelector('.svcap b').textContent = w.title; sv.querySelector('.svcap .mono').textContent = tr('For Sale');
+  sv.querySelector('.svcap b').textContent = w.title; sv.querySelector('.svcap .mono').textContent = tr('For Sale') + ' · ' + tr(coarse ? 'Tap to zoom' : 'Click to zoom'); sv.querySelector('.svz').textContent = '← ' + tr('Back');
   sv.querySelector('.svx').textContent = tr('CLOSE ✕');
   sv.classList.toggle('multi', svW.imgs.length > 1);
   sv.querySelector('.svdots').innerHTML = svW.imgs.map(() => '<i></i>').join('');
@@ -1179,16 +1190,42 @@ function openSale(w) {
   location.hash = 'contact';
   setTimeout(() => { svFit(); const t = $('#contactPanel textarea'); if (t) { t.value = tr('Hi! I’m interested in') + ` “${w.title}” (${tr('For Sale')}). `; if (!coarse) t.focus(); } }, 350);
 }
-function closeSale() { if (!document.body.classList.contains('sale-view')) return; document.body.classList.remove('sale-view'); sv.setAttribute('aria-hidden', 'true'); }
+function closeSale() { if (!document.body.classList.contains('sale-view')) return; document.body.classList.remove('sale-view', 'sv-zoom'); sv.setAttribute('aria-hidden', 'true'); }
 sv.addEventListener('click', e => {
   if (performance.now() - svAt < 600) return;   // the click a phone sends right after the tap that opened it
   if (e.target.closest('.svp')) return svShow(svK - 1);
   if (e.target.closest('.svn')) return svShow(svK + 1);
+  if (e.target.closest('.svbox img')) { if (!document.body.classList.contains('sv-zoom')) zoomIn(true); return; }
+  if (document.body.classList.contains('sv-zoom')) { if (!e.target.closest('.svz')) zoomIn(false); return; }
   if (e.target.closest('.svx') || !e.target.closest('.svbox img')) location.hash = '';
 });
-{ let sx = null; sv.addEventListener('pointerdown', e => { sx = e.clientX; }); sv.addEventListener('pointerup', e => { if (sx === null || !svW || svW.imgs.length < 2) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) svShow(svK + (dx < 0 ? 1 : -1)); }); }
+{ let sx = null; sv.addEventListener('pointerdown', e => { sx = e.clientX; }); sv.addEventListener('pointerup', e => { if (sx === null || !svW || svW.imgs.length < 2 || Z.s > 1.02 || zp.size) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) svShow(svK + (dx < 0 ? 1 : -1)); }); }
 addEventListener('keydown', e => { if (!document.body.classList.contains('sale-view') || !svW) return; if (e.key === 'ArrowRight') svShow(svK + 1); if (e.key === 'ArrowLeft') svShow(svK - 1); });
 addEventListener('resize', () => { if (document.body.classList.contains('sale-view')) svFit(); });
+/* zoom on a piece for sale: tap the picture, then pinch, double-tap or use the wheel; drag to look around */
+const svIm = sv.querySelector('.svbox img'), Z = { s: 1, x: 0, y: 0 }, zp = new Map(); let zPinch = null, zTap = 0, zMoved = false;
+function zApply() { svIm.style.transform = Z.s === 1 ? '' : `translate(${Z.x.toFixed(1)}px,${Z.y.toFixed(1)}px) scale(${Z.s.toFixed(3)})`; }
+function zClamp() { Z.s = Math.max(1, Math.min(6, Z.s)); if (Z.s === 1) { Z.x = Z.y = 0; return; }
+  const w = svIm.offsetWidth * Z.s, h = svIm.offsetHeight * Z.s, b = sv.querySelector('.svbox').getBoundingClientRect();
+  const mx = Math.max(0, (w - b.width) / 2), my = Math.max(0, (h - b.height) / 2); Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y)); }
+function zAt(cx, cy, ns) {   // scale round a point on screen, so what is under the finger stays under it
+  const r = svIm.getBoundingClientRect(), ox = r.left + r.width / 2, oy = r.top + r.height / 2, k = ns / Z.s;
+  Z.x += (cx - ox) * (1 - k); Z.y += (cy - oy) * (1 - k); Z.s = ns; zClamp(); zApply(); }
+function zoomIn(on) { document.body.classList.toggle('sv-zoom', on); Z.s = 1; Z.x = Z.y = 0; zApply(); }
+sv.querySelector('.svz').addEventListener('click', e => { e.stopPropagation(); zoomIn(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('sv-zoom')) { e.stopImmediatePropagation(); zoomIn(false); } }, true);   // Escape first leaves the zoom, a second one closes the piece
+svIm.addEventListener('pointerdown', e => { if (!document.body.classList.contains('sv-zoom')) return; zp.set(e.pointerId, { x: e.clientX, y: e.clientY }); zMoved = false;
+  if (zp.size === 2) { const [a, b] = [...zp.values()]; zPinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: Z.s }; } });
+addEventListener('pointermove', e => { const p = zp.get(e.pointerId); if (!p) return;
+  if (zp.size === 2 && zPinch) { p.x = e.clientX; p.y = e.clientY; const [a, b] = [...zp.values()], d = Math.hypot(a.x - b.x, a.y - b.y); zAt((a.x + b.x) / 2, (a.y + b.y) / 2, zPinch.s * d / Math.max(1, zPinch.d)); zMoved = true; return; }
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; if (Math.abs(dx) + Math.abs(dy) > 3) zMoved = true;
+  if (Z.s > 1) { Z.x += dx; Z.y += dy; zClamp(); zApply(); } p.x = e.clientX; p.y = e.clientY; });
+const zUp = e => { if (!zp.has(e.pointerId)) return; zp.delete(e.pointerId); if (zp.size < 2) zPinch = null;
+  if (!zMoved && !zp.size) { const now = performance.now(); if (now - zTap < 320) { zAt(e.clientX, e.clientY, Z.s > 1.05 ? 1 : 2.6); zTap = 0; } else zTap = now; } };
+addEventListener('pointerup', zUp); addEventListener('pointercancel', zUp);
+sv.addEventListener('wheel', e => { if (!document.body.classList.contains('sale-view')) return; e.preventDefault();
+  if (!document.body.classList.contains('sv-zoom')) zoomIn(true); zAt(e.clientX, e.clientY, Z.s * Math.exp(-e.deltaY * .0016)); }, { passive: false });
+new ResizeObserver(() => { if (document.body.classList.contains('sale-view')) svFit(); }).observe($('#contactPanel'));   // the window grows as messages come in: the picture makes room
 SALE.forEach((w, i) => {
   w.a = i / SALE.length * Math.PI * 2;
   const el = document.createElement('div'); el.className = 'card'; el.innerHTML = '<b class="win"></b><i class="ffr"></i>';

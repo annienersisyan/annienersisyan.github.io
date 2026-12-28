@@ -966,7 +966,10 @@ const PROJECTS = [
     specs: [['Year','2022'],['Medium','UV-reactive paint'],['Format','Video · 1:41']] },
 ];
 const UPCOMING = [];
-const cover = P => P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : P.media[0].poster);
+// the card on the wheel (computer) and on the phone's crescent shows the same picture that opens at the top of the project page
+const CARD = { 'christmas-art-fair': 'media/caf_1.webp', 'nothing-to-change': 'media/ntch_ex30.webp', 'dream-come-true': 'media/dct_high.webp' };
+for (const P of PROJECTS) { const c = CARD[P.id] || P.banner; if (c) P.card = c; }
+const cover = P => P.card || P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : P.media[0].poster);
 // one card per project on the ring — its main frame; the other videos and pictures live inside the project page
 // Medium: only Concept Art (illustrations included), Character Design and Comics; every other work steps off the ring while Medium is on
 const MEDIA = ['Concept Art', 'Character Design', 'Comics'];   // Medium shows only these four; the other works step aside
@@ -981,7 +984,7 @@ const mediumOf = (P, cat) => MEDIUM_ALSO[P.id] || (cat !== 'Digital Art' || MED[
 for (const P of PROJECTS) {
   const m = (!P.ringArt && P.media[0]) || { poster: P.cover || P.art[0], cat: P.artCat || P.media[0]?.cat };
   const slot = works.find(w => w.cat === m.cat && !w.project);
-  if (slot) Object.assign(slot, { title: P.title, prev: m.prev, bg: `#111 url(${(m.thumb || m.poster.replace('.webp', '_t.webp'))}) center/cover`, big: P.banner && !P.media[0]?.link ? P.banner : hdOf(m, P),
+  if (slot) Object.assign(slot, { title: P.title, prev: m.prev, bg: `#111 url(${P.card ? P.card.replace('.webp', '_t.webp') : (m.thumb || m.poster.replace('.webp', '_t.webp'))}) center/cover`, big: P.banner && !P.media[0]?.link ? P.banner : hdOf(m, P),
     project: P.id, year: P.year, event: 'Studio', dur: '', kind: 'mix', medium: mediumOf(P, m.cat) });
 }
 for (let i = works.length - 1; i >= 0; i--) if (!works[i].project) works.splice(i, 1);   // only real work on the ring — no empty placeholders

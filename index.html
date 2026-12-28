@@ -472,7 +472,7 @@ body.in-project #bgv .bgc,body.info-open #bgv .bgc,body.contact-open #bgv .bgc,b
 @media (max-width:760px){#bgv .bgc{left:20px;right:auto;top:192px;bottom:auto;width:min(34vw,150px)}}   /* phones: inside the frame, under the name, clear of the wheel */
 #bgv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.13)),radial-gradient(ellipse 80% 70% at 50% 47%,transparent 40%,rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,transparent 70%,rgba(0,0,0,.7))}
 #haze,#glow,#dust{transition:opacity .7s}
-body.lite .card .fbk .gr,body.lite .card .fbk::after,body.lite #dust{display:none}
+body.lite .card .fbk .gr,body.lite .card .fbk::after,body.lite #dust,body.mcres #dust{display:none}
 body.bg-on #glow,body.bg-on #haze{opacity:.18}#face::before{transition:opacity .7s}body.bg-on #dust{opacity:.5}   /* the violet glow steps back so the picture keeps its own colours */
 #bgv .bgt{position:absolute;left:40px;right:40px;bottom:92px;z-index:1;display:flex;flex-direction:column;gap:10px;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
 #bgv .bgt.out{opacity:0;transform:translateY(14px)}
@@ -1927,7 +1927,7 @@ function frame(now) {
       else if (hs) { const hh = HIGHLIGHTS[sculpts.indexOf(hs)]; showBg(hh.bg || hh.cover, tr(hh.name), tr('Highlights') + ' · ' + hh.items.length); }
       else hideBg(); } }
   { const h2 = SALE.find(w => w.hot); if (h2 && h2.imgs.length > 1 && T - saleSlideT > 2.6) { saleSlideT = T; saleSlide = (saleSlide + 1) % h2.imgs.length; showBg(h2.imgs[saleSlide], '', '', true); } }
-  if (!away && !LITE) drawDust(dt, T);
+  if (!away && !LITE && !MCRES) drawDust(dt, T);   // phones (crescent): no face in the middle, so no dust drifting out of it
   cx += (mx - cx)*Math.min(1, dt*18); cy += (my - cy)*Math.min(1, dt*18);
   cur.style.transform = `translate(${cx}px,${cy}px)`;
   if (workOpen) drawVisual($('#workCv'), T, openKind);

@@ -18,7 +18,7 @@ window.HY = {
   'Stage organizer, VJing, lighting · Yerevan': 'Բեմի կազմակերպիչ, VJ, լուսավորում · Երևան',
   'VJing, lighting · Yerevan': 'VJ, լուսավորում · Երևան', 'lighting · Yerevan': 'լուսավորում · Երևան', 'VJ gig · Yerevan': 'VJ սեթ · Երևան',
   'art installation': 'արվեստի ինստալյացիա', 'stage directing, VJing, lighting · Yerevan': 'բեմադրություն, VJ, լուսավորում · Երևան',
-  'VJing · Dilijan': 'VJ · Դիլիջան', 'VJing · Jrvej': 'VJ · Ջրվեժ',
+  'VJing · Yerevan': 'VJ · Երևան', 'VJing · Dilijan': 'VJ · Դիլիջան', 'VJing · Jrvej': 'VJ · Ջրվեժ',
   'solo exhibition, 44 Pub · Yerevan': 'անհատական ցուցահանդես, 44 Pub · Երևան',
   'mural collaboration with “Next Sop” · Yerevan': 'որմնանկար՝ «Next Sop»-ի հետ · Երևան',
   'solo exhibition “Nothing To Change”, Municipal Gallery of Gyumri': 'անհատական ցուցահանդես «Nothing To Change», Գյումրու քաղաքային պատկերասրահ',

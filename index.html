@@ -59,7 +59,7 @@ body.in-project .social,body.info-open .social,body.contact-open .social{opacity
 #glow{width:min(1000px,80vw);height:min(400px,34vw);background:radial-gradient(closest-side,rgba(185,139,230,.3),rgba(185,139,230,.24) 22%,rgba(122,65,170,.2) 42%,rgba(122,65,170,.08) 66%,rgba(122,65,170,.02) 86%,transparent)}
 #ring,#ring2{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d}
 #ring2 .card .win{filter:grayscale(calc(1 - var(--c,0))) contrast(1.05)}
-.label.sale{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--uv,#b48cff);padding:5px 10px 5px 11px;border-radius:99px;background:rgba(10,8,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.label.sale{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--uv,#b48cff);padding:5px 10px 5px 11px;border-radius:99px;background:rgba(10,8,14,.82)}
 .card{position:absolute;left:0;top:0;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);backface-visibility:visible;will-change:transform,opacity}
 .card{background:transparent}
 .card .fbk{position:absolute;inset:0;z-index:1;pointer-events:none;   /* glass pane: neutral and see-through until you point at it */
@@ -80,6 +80,8 @@ body.in-project .social,body.info-open .social,body.contact-open .social{opacity
 .card .ffr::before{right:0;top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
 .card .ffr::after{left:0;bottom:0;clip-path:polygon(0 0,100% 100%,0 100%)}
 .card.hot .win{outline:1.5px solid var(--uv);outline-offset:-1.5px}
+/* lighter for every computer and phone: the black-and-white card picture is a ready file (…_g.webp), not a filter the graphics card redraws on 80 cards; the colour copy loads on first hover and fades in on top */
+.card.bw .win,#ring2 .card.bw .win{filter:none}.card .win .wc{position:absolute;inset:0;background-size:cover;background-position:inherit;opacity:var(--c,0)}
 .card::before,.card::after,.card .ffr::before,.card .ffr::after{opacity:calc(1 - var(--g,1))}   /* silver corners come with the picture */
 #labels{position:absolute;inset:0;pointer-events:none}
 .label{position:absolute;left:0;top:0;pointer-events:auto;font-size:13px;white-space:nowrap;padding:8px 6px;transition:opacity .3s,text-shadow .5s}
@@ -462,14 +464,15 @@ body.in-project .hl,body.info-open .hl,body.contact-open .hl,body.story-open .hl
 #tip{display:none !important}
 #bgv{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .7s ease}
 #bgv.on{opacity:1}
-#bgv .bgl{position:absolute;inset:-2%;background:#000 center/cover no-repeat;opacity:0;transform:scale(1.06);filter:brightness(.86) saturate(1.12) contrast(1.04);image-rendering:auto;transition:opacity .7s ease,transform 7s cubic-bezier(.2,.7,.2,1)}
+#bgv .bgl{position:absolute;inset:-2%;background:#000 center/cover no-repeat;opacity:0;transform:scale(1.06);image-rendering:auto;transition:opacity .7s ease,transform 7s cubic-bezier(.2,.7,.2,1)}
 #bgv .bgl.on{opacity:1;transform:scale(1)}
 #bgv .bgc{position:absolute;z-index:1;right:40px;bottom:84px;width:clamp(140px,min(15vw,27vh),300px);height:auto;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(0,0,0,.65),0 4px 14px rgba(0,0,0,.5);opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1)}   /* a poster laid over the cover, like a collage, in the corner clear of the wheel; kept straight */
 #bgv .bgc.on{opacity:1;transform:none}
 body.in-project #bgv .bgc,body.info-open #bgv .bgc,body.contact-open #bgv .bgc,body.story-open #bgv .bgc{opacity:0}   /* only on the cover, gone once the project opens */
 @media (max-width:760px){#bgv .bgc{left:20px;right:auto;top:192px;bottom:auto;width:min(34vw,150px)}}   /* phones: inside the frame, under the name, clear of the wheel */
-#bgv::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 47%,transparent 40%,rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,transparent 70%,rgba(0,0,0,.7))}
+#bgv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,.13),rgba(0,0,0,.13)),radial-gradient(ellipse 80% 70% at 50% 47%,transparent 40%,rgba(0,0,0,.5)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 16%,transparent 70%,rgba(0,0,0,.7))}
 #haze,#glow,#dust{transition:opacity .7s}
+body.lite .card .fbk .gr,body.lite .card .fbk::after,body.lite #dust{display:none}
 body.bg-on #glow,body.bg-on #haze{opacity:.18}#face::before{transition:opacity .7s}body.bg-on #dust{opacity:.5}   /* the violet glow steps back so the picture keeps its own colours */
 #bgv .bgt{position:absolute;left:40px;right:40px;bottom:92px;z-index:1;display:flex;flex-direction:column;gap:10px;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
 #bgv .bgt.out{opacity:0;transform:translateY(14px)}
@@ -508,7 +511,7 @@ body.mcres #face{display:none}
 body.mcres #mswitch{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;max-width:100%;padding:2px;margin:0 auto}
 body.mcres #mswitch::-webkit-scrollbar{display:none}
 body.mcres .bar{flex-direction:column;gap:12px}
-#mswitch button{flex:none;font-size:12px;letter-spacing:.01em;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.72);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .3s,color .3s,border-color .3s}
+#mswitch button{flex:none;font-size:12px;letter-spacing:.01em;padding:7px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.72);background:rgba(0,0,0,.62);transition:background .3s,color .3s,border-color .3s}
 #mswitch button.on{background:#fff;color:#000;border-color:#fff}
 #mswitch button b{font-weight:500;opacity:.55;margin-left:5px;font-size:10px}
 @media (max-width:420px){body.mcres #mswitch{gap:4px}#mswitch button{font-size:11.5px;padding:6px 8px}#mswitch button b{margin-left:3px;font-size:9.5px}#mswitch button:not(.on) b{display:none}}   /* all four sections fit on a small phone, no sideways scrolling */
@@ -1068,7 +1071,7 @@ let mxLoaded = null;
 function loadMx() {   // the covers of the Medium-only cards, once, when Medium is first chosen
   if (mxLoaded) return mxLoaded;
   return mxLoaded = fetch('media/mx_covers.json').then(r => r.json()).then(C => { for (const w of works) { const P = w.mo && MXP.find(p => p.id === w.project); if (!P || !C[P.bid]) continue;
-    const u = C[P.bid]; P.cv = u; w.bg = `#111 url(${u}) center/cover`; w.big = u; const win = w.el && w.el.querySelector('.win'); if (win) win.style.background = w.bg; } }).catch(() => { mxLoaded = null; });
+    const u = C[P.bid]; P.cv = u; w.bg = `#111 url(${u}) center/cover`; w.big = u; const win = w.el && w.el.querySelector('.win'); if (win) { win.style.background = w.bg; w.el.classList.remove('bw'); w.el._col = null; } } }).catch(() => { mxLoaded = null; });
 }
 function loadPack(P) {   // a Medium-only project's pictures, when it is opened
   if (P.art || P.loading) return; P.loading = true;
@@ -1094,8 +1097,17 @@ $('#face').addEventListener('click', e => { if (moved) e.preventDefault(); });
 setCount();
 
 /* ---------- build cards ---------- */
+// a card shows its ready black-and-white copy (name_g.webp) when there is one; otherwise the colour picture with the old filter
+function setWin(el, bg) {
+  const win = el.querySelector('.win'), m = /url\(([^)]+?)\.webp\)/.exec(bg || '');
+  if (!m) { win.style.background = bg; return; }
+  const g = m[1] + '_g.webp', im = new Image();
+  im.onload = () => { win.style.background = bg.replace(m[1] + '.webp', g); el.classList.add('bw'); el._col = bg; };
+  im.onerror = () => { win.style.background = bg; }; im.src = g;
+}
+function colorIn(el) { if (!el._col || el._wc) return; const c = document.createElement('i'); c.className = 'wc'; c.style.background = el._col; c.style.backgroundSize = 'cover'; el.querySelector('.win').appendChild(c); el._wc = c; }
 works.forEach(w => {
-  const el = document.createElement('div'); el.className = 'card'; el.innerHTML = '<i class="fbk"><i class="gr"></i></i><b class="win"></b><i class="ffr"></i>'; el.querySelector('.win').style.background = w.bg; w.el = el;
+  const el = document.createElement('div'); el.className = 'card'; el.innerHTML = '<i class="fbk"><i class="gr"></i></i><b class="win"></b><i class="ffr"></i>'; setWin(el, w.bg); w.el = el;
   el.style.setProperty('--sp', Math.random() < .35 ? (.6 + Math.random() * .4).toFixed(2) : (Math.random() * .15).toFixed(2)); el.style.setProperty('--sx', (Math.random() * 40 | 0) + 'px'); el.style.setProperty('--sd', (-Math.random()).toFixed(2) + 's'); el.style.setProperty('--sy', (Math.random() * 40 | 0) + 'px');
   el.addEventListener('pointerenter', e => { if (dragging || coarse) return; w.hot = true; el.classList.add('hot'); showTip(w, e); cur.classList.add('big'); });
   el.addEventListener('pointerleave', () => { if (coarse) return; w.hot = false; el.classList.remove('hot'); tip.style.opacity = 0; cur.classList.remove('big'); });
@@ -1150,7 +1162,7 @@ addEventListener('resize', () => { if (document.body.classList.contains('sale-vi
 SALE.forEach((w, i) => {
   w.a = i / SALE.length * Math.PI * 2;
   const el = document.createElement('div'); el.className = 'card'; el.innerHTML = '<b class="win"></b><i class="ffr"></i>';
-  el.querySelector('.win').style.background = `#111 url(${w.thumb}) ${BGPOS[w.img] || 'center'}/cover`; el.style.setProperty('--g', 0); w.el = el;
+  setWin(el, `#111 url(${w.thumb}) ${BGPOS[w.img] || 'center'}/cover`); el.style.setProperty('--g', 0); w.el = el;
   el.addEventListener('pointerenter', () => { if (dragging || coarse) return; w.hot = true; el.classList.add('hot'); cur.classList.add('big'); });
   el.addEventListener('pointerleave', () => { if (coarse) return; w.hot = false; el.classList.remove('hot'); cur.classList.remove('big'); });
   el.addEventListener('click', () => { if (moved) return; if (coarse && !w.hot) return bringToFocus(w.a); openSale(w); });
@@ -1760,8 +1772,17 @@ function reelDraw(T) {
   gl.uniform1f(u.aA, aA); gl.uniform1f(u.aB, aB); gl.uniform1f(u.M, reel.mixT * reel.mixT * (3 - 2 * reel.mixT)); gl.uniform1f(u.T, T); gl.uniform1f(u.F, reel.flash); gl.uniform1f(u.SP, reel.sp);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
+/* a slow machine (old laptop, busy phone, battery saver): after a few seconds of watching how fast the frames come,
+   the decorative extras step down — floating dust off, no grain on the glass — so the wheel itself stays smooth */
+let LITE = false; const ftS = [];
+function watchSpeed(ms, T) {
+  if (LITE || T < 3 || T > 9 || document.hidden || document.body.matches('.in-project,.info-open,.contact-open,.story-open')) return;
+  ftS.push(ms); if (ftS.length < 90) return;
+  const srt = ftS.slice().sort((a, b) => a - b), med = srt[srt.length >> 1]; ftS.length = 0;
+  if (med > 24) { LITE = true; document.body.classList.add('lite'); dctx.clearRect(0, 0, dust.width, dust.height); }
+}
 function frame(now) {
-  const dt = Math.min(0.05, (now - last)/1000), T = (now - t0)/1000; last = now;
+  const dt = Math.min(0.05, (now - last)/1000), T = (now - t0)/1000; watchSpeed(now - last, T); last = now;
   if (!dragging) {
     if (spinTarget !== null) { spin += (spinTarget - spin)*Math.min(1, dt*4); vel = 0; if (Math.abs(spinTarget - spin) < 1e-3) spinTarget = null; }
     else { const hov = works.some(w => w.hot) || sculpts.some(S => S.hot) || SALE.some(w => w.hot); spin += vel*dt + (hov ? 0 : AUTO*dt); vel *= Math.pow(0.04, dt); }   // the ring holds still under the cursor
@@ -1834,9 +1855,9 @@ function frame(now) {
     if (w.hot) gT = 0;
     w.g = w.g === undefined ? gT : w.g + (gT - w.g) * Math.min(1, dt * 4.5);
     w.c = (w.c || 0) + ((w.hot ? 1 : 0) - (w.c || 0)) * Math.min(1, dt * 7);                  // colour comes in softly on hover
-    const gs = (Math.round(w.g * 24) / 24).toFixed(2), cs = w.c.toFixed(2);   // the glass crossfade moves in small steps: each change re-styles and repaints the card   // two decimals: far fewer style updates per frame
+    const gs = (Math.round(w.g * 14) / 14).toFixed(2), cs = w.c.toFixed(2);   // the glass crossfade moves in small steps: each change re-styles and repaints the card   // two decimals: far fewer style updates per frame
     if (gs !== w.gs) { w.gs = gs; w.el.style.setProperty('--g', gs); }
-    if (cs !== w.cs) { w.cs = cs; w.el.style.setProperty('--c', cs); }
+    if (cs !== w.cs) { w.cs = cs; w.el.style.setProperty('--c', cs); if (cs !== '0.00') colorIn(w.el); }
   }
   { // for sale: pressing the round button swaps the ring for the pieces that are for sale, on the same circle
     saleMix += ((saleOn ? 1 : 0) - saleMix) * Math.min(1, dt * (reduce ? 60 : 3.2));
@@ -1857,7 +1878,7 @@ function frame(now) {
       const z = Math.cos(w.a + spin2);
       setT(w.el, 'opacity', ((w.hot ? 1 : ((0.3 + 0.7 * (z + 1) / 2) * (1 - m) + m)) * sm).toFixed(3));
       w.c = (w.c || 0) + ((w.hot ? 1 : 0) - (w.c || 0)) * Math.min(1, dt * 7);
-      const cs = w.c.toFixed(2); if (cs !== w.cs) { w.cs = cs; w.el.style.setProperty('--c', cs); }
+      const cs = w.c.toFixed(2); if (cs !== w.cs) { w.cs = cs; w.el.style.setProperty('--c', cs); if (cs !== '0.00') colorIn(w.el); }
     });
     // one name for the whole circle, above it like a section name
     const Pp = 1800, phi = Math.PI, Rl = R * (1.36 - 0.12 * m) * rsc, z0 = Math.cos(phi) * Rl, yl = -R * 0.17 * rsc * (1 - m);
@@ -1906,7 +1927,7 @@ function frame(now) {
       else if (hs) { const hh = HIGHLIGHTS[sculpts.indexOf(hs)]; showBg(hh.bg || hh.cover, tr(hh.name), tr('Highlights') + ' · ' + hh.items.length); }
       else hideBg(); } }
   { const h2 = SALE.find(w => w.hot); if (h2 && h2.imgs.length > 1 && T - saleSlideT > 2.6) { saleSlideT = T; saleSlide = (saleSlide + 1) % h2.imgs.length; showBg(h2.imgs[saleSlide], '', '', true); } }
-  if (!away) drawDust(dt, T);
+  if (!away && !LITE) drawDust(dt, T);
   cx += (mx - cx)*Math.min(1, dt*18); cy += (my - cy)*Math.min(1, dt*18);
   cur.style.transform = `translate(${cx}px,${cy}px)`;
   if (workOpen) drawVisual($('#workCv'), T, openKind);

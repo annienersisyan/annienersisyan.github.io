@@ -774,7 +774,7 @@ const PROJECTS = [
     media: [ { t: 'NY25 Rambalkoshe', sub: 'Recap · 2:21', poster: 'media/hd_bC0lSXDy7d0.webp', link: YT('bC0lSXDy7d0'), cat: 'Live Archive', wide: true },
       { t: 'NY25 Rambalkoshe', sub: 'From the night · 1:37', poster: 'media/ny25_night.webp', video: 'media/ny25_night.mp4', sound: true, cat: 'Live Archive', wide: true } ],
     specs: [['Year','2025'],['Format','Event recap · 2:21'],['Visuals','ANY'],['Tags','dj · vj · rave']] },
-  { id: 'w-qi', title: 'w. QI', kicker: 'AV collaboration · 2026', year: 2026,
+  { id: 'w-qi', banner: 'media/ban_qi.webp', title: 'w. QI', kicker: 'AV collaboration · 2026', year: 2026,
     lead: ['Words orbit a thought that never fully lands.',
            '“C3LL5” is a visual piece made for live performance, created in collaboration with the artist **QI** and built around the track “C3LL5” from the album Siooqh.',
            'Woven into the image are fragments of my own written monologues in Armenian. Here they are less something to read than something to feel: language gathers into a sphere, turns slowly, and moves with the sound. An inner voice, given a body.'],
@@ -1064,7 +1064,7 @@ const PROJECTS = [
 ];
 const UPCOMING = [];
 // the card on the wheel (computer) and on the phone's crescent shows the same picture that opens at the top of the project page
-const CARD = { 'christmas-art-fair': 'media/caf_1.webp', 'nothing-to-change': 'media/ntch_ex30.webp', 'dream-come-true': 'media/dct_high.webp' };
+const CARD = { 'christmas-art-fair': 'media/caf_1.webp', 'nothing-to-change': 'media/ntch_ex30.webp', 'dream-come-true': 'media/dct_high.webp', 'w-qi': 'media/hd_9lUXtgiKPDg.webp' };   // w. QI: the banner sits on the page, the card keeps the video's own frame
 for (const P of PROJECTS) { const c = CARD[P.id] || P.banner; if (c) P.card = c; }
 const firstM = P => P.media.find(x => !x.pic && !x.qtext);   // the first video of a project (pictures and texts laid between the videos don't count)
 const cover = P => P.card || P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : firstM(P).poster);

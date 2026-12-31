@@ -786,7 +786,8 @@ const PROJECTS = [
       { qtext: ['կարդում ես՞, կարդում ես կարդում ես կարդում ես հետո կորիզում ես, հետո՞ չգիտեմ ;Դ կորիզային, մեկը պետքա լինի', 'դե դու ես'], l: 'media/qi_l3.webp', r: 'media/qi_r3.webp', n: '03 / 04' },
       { qtext: ['մտքեր բառեր, շերտ շերտ վրա, վրա տակ ու վրա, տակնուվրա հավասարացրա, հետո՞', 'հիմա', 'հետո էլ հիմա որ հետո', 'որ թեթևա հնչում', 'հետո են ա, բայց ինչի՞ մասին էի, կթողեմ որ հլը կարդաս'], l: 'media/qi_l4.webp', r: 'media/qi_r4.webp', n: '04 / 04' },
       { pic: 'media/qi_col1.webp', bare: true },   // collages of stills from the video (sphere · fibres · light core)
-      { pic: 'media/qi_col2.webp', bare: true } ],   // (lasers · letter sheet · tunnel)
+      { pic: 'media/qi_col2.webp', bare: true },   // (lasers · letter sheet · tunnel)
+      { t: 'QI x ANY — C3LL5', sub: 'Live VJ set · 6:10', poster: 'media/qi_live.webp', video: 'media/qi_live.mp4', videoM: 'media/qi_live_m.mp4', sound: true, cat: 'Live Archive', wide: true } ],   // the piece played live, with the clean track (videoM: a lighter copy for the phone)
     specs: [['Year','2026'],['Format','Audio-reactive live visual · 6:05'],['Music','QI — “C3LL5” (VERMISST – Diootah), album Siooqh'],['Visuals & text','Annie Nersisyan'],['Tools','TouchDesigner'],['Tags','audioreactive · live visuals · kinetic typography · generative art']] },
   { id: 'logo-design', title: 'Logo Design — ANY & SPACE', kicker: 'Logo · brand identity · 2026', year: 2026, group: 'art', cover: 'media/gd_logo_4.webp',
     lead: ['My own artistic signature, and the logo for my upcoming audiovisual label SPACE.'],
@@ -1387,7 +1388,7 @@ function mediaHTML(m) {
       <a class="watch" href="${esc(m.link)}" target="_blank" rel="noopener">${tr('Watch on')} ${e.host === 'YouTube' ? YT_MARK + '<b>YouTube</b>' : VM_MARK + '<b>Vimeo</b>'}</a>
       <span class="note mono"></span></div>`;
   } else if (m.sound) {                     // our own recording with its sound: poster first, plays in place with controls
-    inner = `<div class="poster embed local" role="button" tabindex="0" aria-label="Play ${esc(m.t)}" data-file="${esc(m.video)}" style="background-image:url(${esc(m.poster)})"><span class="play" aria-hidden="true"></span></div>`;
+    inner = `<div class="poster embed local" role="button" tabindex="0" aria-label="Play ${esc(m.t)}" data-file="${esc(m.video)}"${m.videoM ? ` data-file-m="${esc(m.videoM)}"` : ''} style="background-image:url(${esc(m.poster)})"><span class="play" aria-hidden="true"></span></div>`;
   } else {
     inner = `<div class="poster"><video src="${esc(m.video)}" poster="${esc(m.poster)}" playsinline preload="metadata" loop muted></video><button class="play" aria-label="Play ${esc(m.t)}"></button></div>`;
   }
@@ -1400,7 +1401,7 @@ function stopAll() {
   for (const v of document.querySelectorAll('.poster video')) v.pause();
 }
 function playFile(a) {                     // our own copy of the video: plays in place, with sound and controls
-  const v = document.createElement('video'); v.className = 'inl'; v.src = a.dataset.file; v.controls = true; v.playsInline = true; v.autoplay = true;
+  const v = document.createElement('video'); v.className = 'inl'; v.src = a.dataset.fileM && matchMedia('(max-width:760px),(max-height:500px)').matches ? a.dataset.fileM : a.dataset.file; v.controls = true; v.playsInline = true; v.autoplay = true;
   a.appendChild(v); a.classList.add('on'); v.play().catch(() => {});
 }
 addEventListener('securitypolicyviolation', ev => {

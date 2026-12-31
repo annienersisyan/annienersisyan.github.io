@@ -294,9 +294,9 @@ body.in-project #project{opacity:1;pointer-events:auto;transform:none}
 .lead p{margin:0 0 12px}.lead p:first-child{font-size:19px}.lead{font-size:16px;color:#cfcfcf}
 .sess.wide{grid-column:1/-1}
 .sess.pic{margin:0}.sess.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#000}.sess.pic.bare img{border:0}
-.qt{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);gap:28px;align-items:center}.qt img{display:block;width:100%;aspect-ratio:3/5;object-fit:cover;background:#000}
+.qt{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(640px,700px) minmax(0,1fr);gap:40px;align-items:center;width:min(calc(100vw - 64px),1840px);justify-self:center}.qt img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#000}   /* wider than the page column: the frames reach out to the left and right */
 .qt .tx{font:400 11px/1.8 "Noto Sans Armenian",sans-serif;letter-spacing:.01em;color:#e6e6e6;text-align:center;white-space:pre-line;user-select:text;-webkit-user-select:text}.qt .tx p{margin:0 0 1.35em}.qt .qn{display:block;margin-top:2.6em;font:9px var(--mono);letter-spacing:.18em;color:#666}
-@media (max-width:760px){.qt{grid-template-columns:1fr 1fr;gap:12px 10px}.qt .tx{grid-column:1/-1;grid-row:2;padding:18px 4px 8px}}   /* phone: the two columns of frames side by side, the words under them */
+@media (max-width:760px){.qt{grid-template-columns:1fr 1fr;gap:12px 10px;width:auto;justify-self:stretch}.qt .tx{grid-column:1/-1;grid-row:2;padding:18px 4px 8px}}   /* phone: the two columns of frames side by side, the words under them */
 .lead strong{color:#fff;font-weight:600}.lead p.lh+p{font-size:19px}.lead p.lh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.stills img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
 .sessions .sess:not(.wide):last-child:nth-child(even){grid-column:auto}

@@ -256,7 +256,7 @@ body.in-project #project{opacity:1;pointer-events:auto;transform:none}
 .pwrap{max-width:1360px;margin:0 auto;padding:96px 40px 64px;display:grid;gap:40px}
 .back{justify-self:start;padding:10px 0}
 .phead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:end}
-.phead h1{text-wrap:balance}
+.phead h1{text-wrap:balance}.phead.mid{align-items:center}   /* the title sits level with the middle of the text beside it */
 .phead h1{margin:10px 0 0;font-weight:600;font-size:clamp(48px,8vw,112px);line-height:.95;letter-spacing:-.03em}
 .lead{margin:0;font-size:19px;line-height:1.55;max-width:46ch}
 .sessions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -775,7 +775,7 @@ const PROJECTS = [
     media: [ { t: 'NY25 Rambalkoshe', sub: 'Recap · 2:21', poster: 'media/hd_bC0lSXDy7d0.webp', link: YT('bC0lSXDy7d0'), cat: 'Live Archive', wide: true },
       { t: 'NY25 Rambalkoshe', sub: 'From the night · 1:37', poster: 'media/ny25_night.webp', video: 'media/ny25_night.mp4', sound: true, cat: 'Live Archive', wide: true } ],
     specs: [['Year','2025'],['Format','Event recap · 2:21'],['Visuals','ANY'],['Tags','dj · vj · rave']] },
-  { id: 'w-qi', banner: 'media/ban_qi2.webp', title: 'w. QI', kicker: 'AV collaboration · 2026', year: 2026,
+  { id: 'w-qi', banner: 'media/ban_qi2.webp', headMid: true, title: 'w. QI', kicker: 'AV collaboration · 2026', year: 2026,
     lead: ['Words orbit a thought that never fully lands.',
            '“C3LL5” is a visual piece made for live performance, created in collaboration with the artist **QI** and built around the track “C3LL5” from the album Siooqh.',
            'Woven into the image are fragments of my own written monologues in Armenian. Here they are less something to read than something to feel: language gathers into a sphere, turns slowly, and moves with the sound. An inner voice, given a body.'],
@@ -1453,7 +1453,7 @@ function renderProject(P) {
   $('#pwrap').innerHTML = `
     <button class="back mono" data-back>${tr('← All works')}</button>
     ${P.banner ? `<figure class="pban${P.bannerFull ? ' full' : ''}"><img src="${P.banner}" alt="" decoding="async"></figure>` : ''}
-    <div class="phead"><div><span class="mono">${esc(H.kicker || P.kicker)}</span><h1>${esc(ttl(P))}</h1>${P.collab ? `<span class="collab"><i></i>${esc(tr('In collaboration with'))} <b>${esc(tr(P.collab[0]))}</b> · ${esc(tr(P.collab[1]))}</span>` : ''}</div>
+    <div class="phead${P.headMid ? ' mid' : ''}"><div><span class="mono">${esc(H.kicker || P.kicker)}</span><h1>${esc(ttl(P))}</h1>${P.collab ? `<span class="collab"><i></i>${esc(tr('In collaboration with'))} <b>${esc(tr(P.collab[0]))}</b> · ${esc(tr(P.collab[1]))}</span>` : ''}</div>
       <div class="lead">${(H.lead || P.lead).map(t => t[0] === '#' ? `<p class="lh mono">${esc(tr(t.slice(1)))}</p>` : t[0] === '>' ? `<blockquote>${rich(t.slice(1))}</blockquote>` : `<p>${rich(t)}</p>`).join('')}</div></div>
     ${P.media.length ? `<div class="sessions">${P.media.map(mediaHTML).join('')}</div>` : ''}
     ${P.art ? (P.artGroups || [{ from: 0, to: P.art.length, cols: P.artCols, wide: P.artWide }]).map(G => `${G.label ? `<p class="glabel mono">${esc(tr(G.label))}</p>` : ''}<div class="gallery${P.artCrop ? ' crop' : ''}${P.artTile ? ' mosaic' : ''}${G.cls ? ' ' + G.cls : ''}" style="--n:${G.cols || Math.min(3, G.to - G.from)}${G.tpl ? `;--tpl:${G.tpl}` : ''}${P.artRatio ? `;--r:${P.artRatio[0]};--rh:${P.artRatio[1]}` : ''}">${(b => G.stack ? `<div class="scol">${b.slice(0, G.stack).join('')}</div><div class="scol">${b.slice(G.stack).join('')}</div>` : b.join(''))(P.art.slice(G.from, G.to).map((src, j) => { const k = G.from + j; return `<button data-k="${k}"${P.artTile ? (P.artTile[k] ? ` class="${P.artTile[k]}"` : '') + (P.artTileCss && P.artTileCss[k] ? ` style="${P.artTileCss[k]}"` : '') : ((c => c ? ` class="${c}"` : '')([(G.wide || []).includes(k) ? 'w' : '', (P.artCls || [])[k] || ''].join(' ').trim()))} aria-label="Open ${esc(P.title)} ${k + 1} of ${P.art.length}">${P.artTile && /\broll\b/.test(P.artTile[k] || '') ? `<span class="roll"><i>${P.artVid && P.artVid[k] ? `<video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(P.title)} — ${k + 1}"></video><video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>` : `<img src="${esc(src)}" alt="${esc(P.title)} — ${k + 1}" loading="lazy" decoding="async"><img src="${esc(src)}" alt="" aria-hidden="true" loading="lazy" decoding="async">`}</i></span>` : P.artVid && P.artVid[k] ? `<video src="${esc(P.artVid[k])}" poster="${esc(src)}" muted autoplay loop playsinline preload="auto" aria-label="${esc(P.title)} — ${k + 1}"></video>` : `<img src="${esc(P.artThumb ? P.artThumb(src, (G.wide || []).includes(k)) : src)}" alt="${esc(P.title)} — ${k + 1}" loading="lazy" decoding="async">`}</button>`; }))}</div>`).join('') : ''}

@@ -294,6 +294,9 @@ body.in-project #project{opacity:1;pointer-events:auto;transform:none}
 .lead p{margin:0 0 12px}.lead p:first-child{font-size:19px}.lead{font-size:16px;color:#cfcfcf}
 .sess.wide{grid-column:1/-1}
 .sess.pic{margin:0}.sess.pic img{display:block;width:100%;height:auto;border:1px solid var(--line);background:#000}.sess.pic.bare img{border:0}
+.qt{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.8fr) minmax(0,1fr);gap:28px;align-items:center}.qt img{display:block;width:100%;aspect-ratio:3/5;object-fit:cover;background:#000}
+.qt .tx{font:400 11px/1.8 "Noto Sans Armenian",sans-serif;letter-spacing:.01em;color:#e6e6e6;text-align:center;white-space:pre-line;user-select:text;-webkit-user-select:text}.qt .tx p{margin:0 0 1.35em}.qt .qn{display:block;margin-top:2.6em;font:9px var(--mono);letter-spacing:.18em;color:#666}
+@media (max-width:760px){.qt{grid-template-columns:1fr 1fr;gap:12px 10px}.qt .tx{grid-column:1/-1;grid-row:2;padding:18px 4px 8px}}   /* phone: the two columns of frames side by side, the words under them */
 .lead strong{color:#fff;font-weight:600}.lead p.lh+p{font-size:19px}.lead p.lh{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.stills img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line)}
 .sessions .sess:not(.wide):last-child:nth-child(even){grid-column:auto}
@@ -776,11 +779,11 @@ const PROJECTS = [
            '“C3LL5” is a visual piece made for live performance, created in collaboration with the artist **QI** and built around the track “C3LL5” from the album Siooqh.',
            'Woven into the image are fragments of my own written monologues in Armenian. Here they are less something to read than something to feel: language gathers into a sphere, turns slowly, and moves with the sound. An inner voice, given a body.'],
     media: [ { t: 'QI x ANY — C3LL5', sub: 'AV piece · 6:05', poster: 'media/hd_9lUXtgiKPDg.webp', link: YT('9lUXtgiKPDg'), cat: 'Live Archive', wide: true },
-      // the Armenian monologue woven into the piece, read in order 1–4: wide on a computer, tall on the phone
-      { pic: 'media/qi_wide1.webp', picM: 'media/qi_txt1.webp', bare: true, alt: 'QI x ANY — C3LL5 · ես իմ ոճի մեջ՞ բառեր որ իրար կհաջորդեն մինչև միտքը հանեմ…' },
-      { pic: 'media/qi_wide2.webp', picM: 'media/qi_txt2.webp', bare: true, alt: 'QI x ANY — C3LL5 · բառեր որ բառարան են, բայց բառեր՞…' },
-      { pic: 'media/qi_wide3.webp', picM: 'media/qi_txt3.webp', bare: true, alt: 'QI x ANY — C3LL5 · կարդում ես՞, կարդում ես կարդում ես…' },
-      { pic: 'media/qi_wide4.webp', picM: 'media/qi_txt4.webp', bare: true, alt: 'QI x ANY — C3LL5 · մտքեր բառեր, շերտ շերտ վրա…' },
+      // the Armenian monologue woven into the piece, read in order 1–4, with the writer's own paragraphs and pauses (real text, 11px)
+      { qtext: ['ես իմ ոճի մեջ՞', 'բառեր որ իրար կհաջորդեն մինչև միտքը հանեմ', 'բառեր որ իրար հաջորդում են, ես միտքը կհանեմ,', 'իսկ դու ստեղ ես՞'], l: 'media/qi_l1.webp', r: 'media/qi_r1.webp', n: '01 / 04' },
+      { qtext: ['ես էլ ,դե հա\nբառեր որ բառարան են, բայց բառեր՞', 'բառեր էլ բայց սիրելի բայցեր , բայց մոռացա բառը բառերը մոռանանք, բա՞', 'ինչ՞ ես էտ չլսեի', 'կամ լսեցի հասկացա ո՞նց հասկացա, դե հա'], l: 'media/qi_l2.webp', r: 'media/qi_r2.webp', n: '02 / 04' },
+      { qtext: ['կարդում ես՞, կարդում ես կարդում ես կարդում ես հետո կորիզում ես, հետո՞ չգիտեմ ;Դ կորիզային, մեկը պետքա լինի', 'դե դու ես'], l: 'media/qi_l3.webp', r: 'media/qi_r3.webp', n: '03 / 04' },
+      { qtext: ['մտքեր բառեր, շերտ շերտ վրա, վրա տակ ու վրա, տակնուվրա հավասարացրա, հետո՞', 'հիմա', 'հետո էլ հիմա որ հետո', 'որ թեթևա հնչում', 'հետ են ա, բայց ինչի՞ մասին էի, կթողեմ որ հլը կարդաս'], l: 'media/qi_l4.webp', r: 'media/qi_r4.webp', n: '04 / 04' },
       { pic: 'media/qi_col1.webp', bare: true },   // collages of stills from the video (sphere · fibres · light core)
       { pic: 'media/qi_col2.webp', bare: true } ],   // (lasers · letter sheet · tunnel)
     specs: [['Year','2026'],['Format','Audio-reactive live visual · 6:05'],['Music','QI — “C3LL5” (VERMISST – Diootah), album Siooqh'],['Visuals & text','Annie Nersisyan'],['Tools','TouchDesigner'],['Tags','audioreactive · live visuals · kinetic typography · generative art']] },
@@ -1063,7 +1066,7 @@ const UPCOMING = [];
 // the card on the wheel (computer) and on the phone's crescent shows the same picture that opens at the top of the project page
 const CARD = { 'christmas-art-fair': 'media/caf_1.webp', 'nothing-to-change': 'media/ntch_ex30.webp', 'dream-come-true': 'media/dct_high.webp' };
 for (const P of PROJECTS) { const c = CARD[P.id] || P.banner; if (c) P.card = c; }
-const firstM = P => P.media.find(x => !x.pic);   // the first video of a project (pictures laid between the videos don't count)
+const firstM = P => P.media.find(x => !x.pic && !x.qtext);   // the first video of a project (pictures and texts laid between the videos don't count)
 const cover = P => P.card || P.cover || (P.art && (!P.media.length || P.ringArt) ? P.art[0] : firstM(P).poster);
 // one card per project on the ring — its main frame; the other videos and pictures live inside the project page
 // Medium: only Concept Art (illustrations included), Character Design and Comics; every other work steps off the ring while Medium is on
@@ -1371,6 +1374,7 @@ const YT_MARK = '<svg viewBox="0 0 28 20" width="28" height="20" aria-hidden="tr
 const VM_MARK = '<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect width="20" height="20" rx="4" fill="#1ab7ea"/><path d="M5 8c1.6-1.5 3-2.6 3.6-.6l1.1 4.6c.5 1.4 1 1.4 2.3-.7 1.3-2.2.6-3.3-1-2.4 1-3.4 5.6-3.7 4.4.4-.9 3.1-4.5 7.8-6.2 4.3L7.2 7.9c-.4-.9-.8-.2-1.6.4z" fill="#fff"/></svg>';
 const NOHD = ['_ya96KCOYYc'];   // YouTube posters: the big hd_ still doubles as the poster (one file instead of two); only this one has no hd_
 function mediaHTML(m) {
+  if (m.qtext) return `<figure class="sess wide qt"><img src="${esc(m.l)}" alt="" loading="lazy" decoding="async"><div class="tx" lang="hy">${m.qtext.map(t => `<p>${esc(t)}</p>`).join('')}${m.n ? `<span class="qn">${esc(m.n)}</span>` : ''}</div><img src="${esc(m.r)}" alt="" loading="lazy" decoding="async"></figure>`;   // a text written by hand between two columns of frames: the words are real text, with the writer's own line breaks and pauses
   if (m.pic) return `<figure class="sess${m.half ? '' : ' wide'} pic${m.bare ? ' bare' : ''}"><picture>${m.picM ? `<source media="(max-width:760px)" srcset="${esc(m.picM)}">` : ''}<img src="${esc(m.pic)}" alt="${esc(m.alt || '')}" loading="lazy" decoding="async"></picture></figure>`;   // a picture between the videos, as on Behance (half: two side by side on a computer; picM: a tall version for the phone; bare: no outline)
   const e = m.link && embedOf(m.link);
   let inner;
